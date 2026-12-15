@@ -436,45 +436,61 @@
  "people": {
   "current": [
    {
-    "id": "current-example",
-    "name": "Example Student",
     "role": "PhD Scholar",
+    "since": 2023,
+    "name": "Dinesh Varma Mudunuri",
+    "topic": "Computational materials modelling of A₃B intermetallic alloys (Ni–Fe–Al)",
+    "email": "dv23mer2r03@student.nitw.ac.in",
+    "scholar": "https://scholar.google.com/citations?user=J_Y-rkoAAAAJ",
+    "orcid": "0009-0002-0131-6448",
+    "linkedin": "https://www.linkedin.com/in/mudineshvarma/",
+    "github": "https://github.com/mu-dinesh-varma",
+    "id": "current-mxo8pmmt"
+   },
+   {
+    "role": "PhD Scholar",
+    "since": 2026,
+    "name": "Khushboo Sharma",
+    "topic": "Machine-learned interatomic potentials for cathode materials in Mg-ion batteries",
+    "email": "ks26mmr1r05@student.nitw.ac.in",
+    "linkedin": "https://www.linkedin.com/in/khushboo-sharma-b26302261",
+    "github": "https://github.com/KhushbooSharma0212",
+    "id": "current-mxo8pz9o"
+   },
+   {
+    "role": "M.Tech Student",
     "since": 2025,
-    "topic": "Example entry: Mg²⁺ migration in amorphous V₂O₅ cathodes. Replace or delete this in the dashboard.",
-    "photo": "images/people/example-member.webp",
-    "email": "example@nitw.ac.in",
-    "scholar": "https://scholar.google.com/",
-    "orcid": "0000-0000-0000-0000",
-    "linkedin": "https://www.linkedin.com/",
-    "github": "https://github.com/"
+    "name": "Gandlapenta Haseena",
+    "topic": "A unified machine-learned interatomic potential for 1D/2D defected B–N–C nanostructures",
+    "email": "ghaseena129@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/gandlapenta-haseena-554471340",
+    "id": "current-mxo8q01w"
+   },
+   {
+    "role": "M.Tech Student",
+    "since": 2025,
+    "name": "Pranshu Pathak",
+    "topic": "Machine-learned interatomic potential for amorphous MoO₃ as a Mg-battery cathode",
+    "email": "pp25mem3r10@student.nitw.ac.in",
+    "linkedin": "https://www.linkedin.com/in/pranshupathak",
+    "github": "https://github.com/Pranshu1080",
+    "id": "current-mxo8q0uk"
    }
   ],
   "interns": [
    {
-    "id": "interns-example",
-    "name": "Example Intern",
-    "institution": "Example Institute of Technology",
-    "project": "Example entry: elastic constants of Ni₃Al from DFT",
-    "period": "May–Jul 2026",
     "year": 2026,
-    "linkedin": "https://www.linkedin.com/",
-    "github": "https://github.com/"
+    "name": "Karri Kasi Viswanath Sharma",
+    "institution": "NIT Warangal",
+    "project": "NequIP and MACE machine-learned potentials for the mechanical behaviour of Ni–Fe–Al alloys",
+    "period": "2026",
+    "email": "kk23meb0b02@student.nitw.ac.in",
+    "linkedin": "https://www.linkedin.com/in/kasiviswanathsharma/",
+    "github": "https://github.com/kasiviswnath2005",
+    "id": "interns-mxo8qms9"
    }
   ],
-  "alumni": [
-   {
-    "id": "alumni-example",
-    "name": "Example Alumnus",
-    "degree": "M.Tech",
-    "thesis": "Example entry: machine-learned potentials for A₃B intermetallics",
-    "years": "2023–2025",
-    "now": "PhD student, example university",
-    "photo": "images/people/example-alumnus.webp",
-    "scholar": "https://scholar.google.com/",
-    "researchgate": "https://www.researchgate.net/",
-    "linkedin": "https://www.linkedin.com/"
-   }
-  ],
+  "alumni": [],
   "pi": [
    {
     "name": "Dr. Vijay Choyal"
