@@ -445,7 +445,8 @@
     "orcid": "0009-0002-0131-6448",
     "linkedin": "https://www.linkedin.com/in/mudineshvarma/",
     "github": "https://github.com/mu-dinesh-varma",
-    "id": "current-mxo8pmmt"
+    "id": "current-mxo8pmmt",
+    "department": "Department of Mechanical Engineering"
    },
    {
     "role": "PhD Scholar",
@@ -455,7 +456,8 @@
     "email": "ks26mmr1r05@student.nitw.ac.in",
     "linkedin": "https://www.linkedin.com/in/khushboo-sharma-b26302261",
     "github": "https://github.com/KhushbooSharma0212",
-    "id": "current-mxo8pz9o"
+    "id": "current-mxo8pz9o",
+    "department": "Department of Metallurgical and Materials Engineering"
    },
    {
     "role": "M.Tech Student",
@@ -464,7 +466,8 @@
     "topic": "A unified machine-learned interatomic potential for 1D/2D defected B–N–C nanostructures",
     "email": "ghaseena129@gmail.com",
     "linkedin": "https://www.linkedin.com/in/gandlapenta-haseena-554471340",
-    "id": "current-mxo8q01w"
+    "id": "current-mxo8q01w",
+    "department": "Department of Mechanical Engineering"
    },
    {
     "role": "M.Tech Student",
@@ -474,7 +477,8 @@
     "email": "pp25mem3r10@student.nitw.ac.in",
     "linkedin": "https://www.linkedin.com/in/pranshupathak",
     "github": "https://github.com/Pranshu1080",
-    "id": "current-mxo8q0uk"
+    "id": "current-mxo8q0uk",
+    "department": "Department of Mechanical Engineering"
    }
   ],
   "interns": [
@@ -487,7 +491,8 @@
     "email": "kk23meb0b02@student.nitw.ac.in",
     "linkedin": "https://www.linkedin.com/in/kasiviswanathsharma/",
     "github": "https://github.com/kasiviswnath2005",
-    "id": "interns-mxo8qms9"
+    "id": "interns-mxo8qms9",
+    "department": "Department of Mechanical Engineering"
    }
   ],
   "alumni": [],
