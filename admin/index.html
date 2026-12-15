@@ -314,7 +314,12 @@ var MATIS_RENDER = (function () {
     ? `<table class="tbl"><thead><tr>${cols.map(c => `<th scope="col">${c[1]}</th>`).join('')}<th scope="col"><span class="sr">Profiles</span></th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="who">${avatar(r.photo, r.name, 88)}${esc(r.name)}</span></td>${cols.slice(1).map(c => `<td data-l="${c[1]}">${esc(r[c[0]] || '—')}</td>`).join('')}<td class="pl">${icons(r)}</td></tr>`).join('')}</tbody></table>`
     : `<div class="empty"><b>${emptyTitle}</b>${emptyText}</div>`;
   const interns = xs => table([['name', 'Name'], ['institution', 'Home institution'], ['project', 'Project'], ['period', 'Period']], [...xs].map(r => r.department ? { ...r, institution: [r.department, r.institution].filter(Boolean).join(', ') } : r).sort((a, b) => (b.year || 0) - (a.year || 0)), 'Interns will be listed here', 'Summer and semester research interns hosted by MATIS.');
-  const alumni = xs => table([['name', 'Name'], ['degree', 'Degree'], ['thesis', 'Thesis / project'], ['years', 'Years'], ['now', 'Now at']], [...xs].sort((a, b) => String(b.years || '').localeCompare(String(a.years || ''))), 'Alumni will be listed here', 'Former students of the group and where they went next.');
+  const ALUM_GROUPS = [['PhD', /ph\.?\s?d|doctor/i], ['M.Tech', /m\.?\s?tech|m\.?\s?e\b|m\.?\s?s\b|m\.?\s?sc|master/i], ['B.Tech', /b\.?\s?tech|b\.?\s?e\b|b\.?\s?sc|bachelor/i]];
+  const alumGroup = a => /intern/i.test(a.degree || '') ? 'Research Interns' : (ALUM_GROUPS.find(g => g[1].test(a.degree || '')) || ['Other'])[0];
+  const alumni = xs => xs.length
+    ? [...ALUM_GROUPS.map(g => g[0]), 'Research Interns', 'Other'].map(h => [h, xs.filter(a => alumGroup(a) === h)]).filter(g => g[1].length).map(([h, g]) => `<h3 class="pg">${({ PhD: 'PhD Scholars', 'M.Tech': 'M.Tech Students', 'B.Tech': 'B.Tech Students', Other: 'Other alumni' })[h] || h}</h3>${alumniTable(g)}`).join('')
+    : alumniTable(xs);
+  const alumniTable = xs => table([['name', 'Name'], ['degree', 'Degree'], ['thesis', 'Thesis / project'], ['years', 'Years'], ['now', 'Now at']], [...xs].sort((a, b) => String(b.years || '').localeCompare(String(a.years || ''))), 'Alumni will be listed here', 'Former students of the group and where they went next.');
   const piOf = c => ((c.people || {}).pi || [])[0] || { name: 'Dr. Vijay Choyal' };
   const piPhoto = pi => avatar(pi.photo, pi.name, 440);
   const piLinks = pi => icons(pi, 'ic lg') || `<p class="ic lg"><a href="contact.html" aria-label="Contact" title="Contact" data-k="email">${IC.email}</a></p>`;
@@ -337,7 +342,7 @@ var MATIS_RENDER = (function () {
       'pub-tools': pubTools(pubs), pubs: pubTimeline(pubs),
       'pub-highlight': pubHighlight(pubs.find(p => p.highlighted) || pubs.find(p => p.featured) || pubs[0]),
       pres: presSection(c.presentations || []),
-      apps: apps(c.apps || []), 'pi-photo': piPhoto(piOf(c)), 'pi-links': piLinks(piOf(c)), 'people-current': people(P.current || []), 'people-interns': interns(P.interns || []), 'people-alumni': alumni(P.alumni || []),
+      apps: apps(c.apps || []), 'pi-photo': piPhoto(piOf(c)), 'pi-links': piLinks(piOf(c)), 'people-current': people(P.current || []) + ((P.interns || []).length ? `<h3 class="pg">Research Interns</h3>${interns(P.interns)}` : ''), 'people-interns': interns(P.interns || []), 'people-alumni': alumni(P.alumni || []),
       stats: { ...pubStats(pubs), ...peopleStats(c) },
     };
   }
@@ -580,7 +585,7 @@ const PEOPLE_FIELDS = {
     ['department', 'Department', 'text', 0, 6, 'e.g. Department of Mechanical Engineering'], ['topic', 'Research topic', 'text', 0, 6, 'e.g. Mg²⁺ diffusion in amorphous V₂O₅ cathodes'], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
   interns: [['name', 'Full name', 'text', 1, 6], ['institution', 'Home institution', 'text', 1, 6, 'e.g. IIT Madras'], ['department', 'Department', 'text', 0, 6, 'e.g. Department of Mechanical Engineering'], ['project', 'Project', 'text', 0, 6],
     ['period', 'Period (as shown)', 'text', 1, 3, 'e.g. May–Jul 2026'], ['year', 'Year', 'number', 1, 3], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
-  alumni: [['name', 'Full name', 'text', 1, 6], ['degree', 'Degree with the group', 'text', 1, 3, 'e.g. PhD, M.Tech, B.Tech'], ['years', 'Years', 'text', 0, 3, 'e.g. 2022–2026'],
+  alumni: [['name', 'Full name', 'text', 1, 6], ['degree', 'Degree with the group', 'text', 1, 3, 'PhD, M.Tech, B.Tech or Research Intern'], ['years', 'Years', 'text', 0, 3, 'e.g. 2022–2026'],
     ['thesis', 'Thesis / project title', 'text', 0, 6], ['now', 'Now at (optional)', 'text', 0, 6, 'e.g. Postdoc, MIT'], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
 };
 let peopleTab = 'current';
