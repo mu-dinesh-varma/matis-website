@@ -789,8 +789,8 @@ function photoFile(nameHint, done, wide) {
     try {
       const bmp = await createImageBitmap(file), c = document.createElement('canvas'), g = c.getContext('2d');
       if (wide) { c.width = 960; c.height = 540; const sw = Math.min(bmp.width, bmp.height * 16 / 9), sh = sw * 9 / 16; g.imageSmoothingQuality = 'high'; g.drawImage(bmp, (bmp.width - sw) / 2, 0, sw, sh, 0, 0, 960, 540); }
-      else { const N = 320; c.width = c.height = N; const s = Math.min(bmp.width, bmp.height); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2.6, s, s, 0, 0, N, N); }
-      const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.8)) || await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      else { const s = Math.min(bmp.width, bmp.height), N = Math.min(480, s); c.width = c.height = N; g.imageSmoothingQuality = 'high'; g.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2.6, s, s, 0, 0, N, N); }
+      const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.9)) || await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
       const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
       const name = String(nameHint).toLowerCase().replace(/^dr\.?\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'member';
       const path = `images/${wide ? 'apps' : 'people'}/${name}-${Date.now().toString(36)}.${ext}`;
