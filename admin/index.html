@@ -305,12 +305,12 @@ var MATIS_RENDER = (function () {
   const hue = n => [...String(n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
   const avatar = (photo, name, size = 224) => `<div class="avatar" data-h="${hue(name)}">${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" width="${size}" height="${size}" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(initials(name))}</span>`}</div>`;
   const people = xs => xs.length
-    ? `<div class="people">${xs.map((m, i) => `<article class="person"${rv(i)}>${avatar(m.photo, m.name)}<h3>${esc(m.name)}</h3><p class="rl">${esc(m.role)}${m.since ? ` · since ${esc(m.since)}` : ''}</p>${m.topic ? `<p>${esc(m.topic)}</p>` : ''}${icons(m)}</article>`).join('')}</div>`
+    ? `<div class="people">${xs.map((m, i) => `<article class="person"${rv(i)}>${avatar(m.photo, m.name)}<h3>${esc(m.name)}</h3><p class="rl">${esc(m.role)}${m.since ? ` · since ${esc(m.since)}` : ''}</p>${m.department ? `<p>${esc(m.department)}</p>` : ''}${m.topic ? `<p>${esc(m.topic)}</p>` : ''}${icons(m)}</article>`).join('')}</div>`
     : `<div class="empty"><b>Members will be listed here</b>PhD scholars, M.Tech and B.Tech students currently working in the group.</div>`;
   const table = (cols, rows, emptyTitle, emptyText) => rows.length
     ? `<table class="tbl"><thead><tr>${cols.map(c => `<th scope="col">${c[1]}</th>`).join('')}<th scope="col"><span class="sr">Profiles</span></th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="who">${avatar(r.photo, r.name, 88)}${esc(r.name)}</span></td>${cols.slice(1).map(c => `<td data-l="${c[1]}">${esc(r[c[0]] || '—')}</td>`).join('')}<td class="pl">${icons(r)}</td></tr>`).join('')}</tbody></table>`
     : `<div class="empty"><b>${emptyTitle}</b>${emptyText}</div>`;
-  const interns = xs => table([['name', 'Name'], ['institution', 'Home institution'], ['project', 'Project'], ['period', 'Period']], [...xs].sort((a, b) => (b.year || 0) - (a.year || 0)), 'Interns will be listed here', 'Summer and semester research interns hosted by MATIS.');
+  const interns = xs => table([['name', 'Name'], ['institution', 'Home institution'], ['project', 'Project'], ['period', 'Period']], [...xs].map(r => r.department ? { ...r, institution: [r.department, r.institution].filter(Boolean).join(', ') } : r).sort((a, b) => (b.year || 0) - (a.year || 0)), 'Interns will be listed here', 'Summer and semester research interns hosted by MATIS.');
   const alumni = xs => table([['name', 'Name'], ['degree', 'Degree'], ['thesis', 'Thesis / project'], ['years', 'Years'], ['now', 'Now at']], [...xs].sort((a, b) => String(b.years || '').localeCompare(String(a.years || ''))), 'Alumni will be listed here', 'Former students of the group and where they went next.');
   const piOf = c => ((c.people || {}).pi || [])[0] || { name: 'Dr. Vijay Choyal' };
   const piPhoto = pi => avatar(pi.photo, pi.name, 440);
@@ -574,8 +574,8 @@ const LINK_FIELDS = [['email', 'Email', 'email', 0, 3, 'name@nitw.ac.in'], ['web
 const PEOPLE_FIELDS = {
   pi: [['name', 'Name as shown', 'text', 1, 6], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
   current: [['name', 'Full name', 'text', 1, 6, 'e.g. Priya Sharma'], ['role', 'Role', ROLES, 1, 3], ['since', 'Joined (year)', 'number', 0, 3],
-    ['topic', 'Research topic', 'text', 0, 6, 'e.g. Mg²⁺ diffusion in amorphous V₂O₅ cathodes'], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
-  interns: [['name', 'Full name', 'text', 1, 6], ['institution', 'Home institution', 'text', 1, 6, 'e.g. IIT Madras'], ['project', 'Project', 'text', 0, 6],
+    ['department', 'Department', 'text', 0, 6, 'e.g. Department of Mechanical Engineering'], ['topic', 'Research topic', 'text', 0, 6, 'e.g. Mg²⁺ diffusion in amorphous V₂O₅ cathodes'], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
+  interns: [['name', 'Full name', 'text', 1, 6], ['institution', 'Home institution', 'text', 1, 6, 'e.g. IIT Madras'], ['department', 'Department', 'text', 0, 6, 'e.g. Department of Mechanical Engineering'], ['project', 'Project', 'text', 0, 6],
     ['period', 'Period (as shown)', 'text', 1, 3, 'e.g. May–Jul 2026'], ['year', 'Year', 'number', 1, 3], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
   alumni: [['name', 'Full name', 'text', 1, 6], ['degree', 'Degree with the group', 'text', 1, 3, 'e.g. PhD, M.Tech, B.Tech'], ['years', 'Years', 'text', 0, 3, 'e.g. 2022–2026'],
     ['thesis', 'Thesis / project title', 'text', 0, 6], ['now', 'Now at (optional)', 'text', 0, 6, 'e.g. Postdoc, MIT'], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
