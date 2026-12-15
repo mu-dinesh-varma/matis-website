@@ -1,0 +1,485 @@
+{
+ "publications": [
+  {
+   "id": "khcl-jpcl-2025",
+   "title": "Negative Out-of-Plane Electromechanical Response in Nonpiezoelectric van der Waals Layered Materials Encapsulated by Monolayer Boron Nitride",
+   "authors": "Q. Liu, V. K. Choyal, H. Hu, T. Rabczuk, X. Jiang, X. Zhuang",
+   "journal": "The Journal of Physical Chemistry Letters",
+   "volume": "16",
+   "issue": "42",
+   "pages": "10848–10855",
+   "year": 2025,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "van der Waals",
+    "Boron Nitride",
+    "Electromechanical"
+   ],
+   "keywords": [
+    "DFT",
+    "vdW",
+    "boron nitride",
+    "piezoelectric"
+   ],
+   "citations": 1,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "v2o5-small-2025",
+   "title": "Exploration of Amorphous V2O5 as Cathode for Magnesium Batteries",
+   "authors": "V. Choyal, D. Dey, G. Sai Gautam",
+   "journal": "Small",
+   "volume": "21",
+   "issue": "45",
+   "articleNumber": "e05851",
+   "year": 2025,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Batteries",
+    "Magnesium",
+    "Amorphous Materials"
+   ],
+   "keywords": [
+    "magnesium battery",
+    "V2O5",
+    "cathode",
+    "amorphous"
+   ],
+   "citations": 7,
+   "featured": true,
+   "highlighted": true
+  },
+  {
+   "id": "mlip-bn-jpm-2025",
+   "title": "Machine-learned interatomic potentials for accurate analysis of the mechanical properties of boron nitride sheets",
+   "authors": "V. Choyal, M. Patil, N. Luhadiya, S. I. Kundalwal",
+   "journal": "Journal of Physics: Materials",
+   "volume": "8",
+   "issue": "1",
+   "articleNumber": "015003",
+   "year": 2025,
+   "type": "Journal Article",
+   "category": "MLIP",
+   "tags": [
+    "MLIP",
+    "Boron Nitride",
+    "Mechanical Properties"
+   ],
+   "keywords": [
+    "machine learning",
+    "interatomic potential",
+    "boron nitride"
+   ],
+   "citations": 10,
+   "featured": true,
+   "highlighted": false
+  },
+  {
+   "id": "mlip-cnt-carbonletters-2025",
+   "title": "Development and evaluation of machine-learned interatomic potentials for carbon nanotubes for molecular dynamics simulations",
+   "authors": "V. Choyal, S. Mishra, N. Luhadiya, S. I. Kundalwal",
+   "journal": "Carbon Letters",
+   "volume": "35",
+   "issue": "3",
+   "pages": "1311–1326",
+   "year": 2025,
+   "type": "Journal Article",
+   "category": "MLIP",
+   "tags": [
+    "MLIP",
+    "Carbon Nanotubes",
+    "Molecular Dynamics"
+   ],
+   "keywords": [
+    "MLIP",
+    "carbon nanotubes",
+    "molecular dynamics"
+   ],
+   "citations": 9,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "mlip-rocksalts-jctc-2024",
+   "title": "Constructing and evaluating machine-learned interatomic potentials for Li-based disordered rocksalts",
+   "authors": "V. Choyal, N. Sagar, G. Sai Gautam",
+   "journal": "Journal of Chemical Theory and Computation",
+   "volume": "20",
+   "issue": "11",
+   "pages": "4844–4856",
+   "year": 2024,
+   "type": "Journal Article",
+   "category": "MLIP",
+   "tags": [
+    "MLIP",
+    "Batteries",
+    "Lithium",
+    "Disordered Rocksalts"
+   ],
+   "keywords": [
+    "MLIP",
+    "Li-ion",
+    "rocksalt",
+    "cathode"
+   ],
+   "citations": 25,
+   "featured": true,
+   "highlighted": false
+  },
+  {
+   "id": "cnt-fracture-epjp-2023",
+   "title": "Atomistic insights into the fracture mechanisms of Stone–Wales-defected CNTs under transversely isotropic loading",
+   "authors": "S. Mishra, P. P. Maware, V. Choyal, S. I. Kundalwal",
+   "journal": "The European Physical Journal Plus",
+   "volume": "138",
+   "issue": "5",
+   "articleNumber": "443",
+   "year": 2023,
+   "type": "Journal Article",
+   "category": "MD",
+   "tags": [
+    "Molecular Dynamics",
+    "Carbon Nanotubes",
+    "Fracture"
+   ],
+   "keywords": [
+    "carbon nanotubes",
+    "Stone-Wales defect",
+    "fracture"
+   ],
+   "citations": 16,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "ti-graphene-jmgm-2023",
+   "title": "Investigation of unified impact of Ti adatom and N doping on hydrogen gas adsorption capabilities of defected graphene sheets",
+   "authors": "N. Luhadiya, V. Choyal, S. I. Kundalwal, S. K. Sahu",
+   "journal": "Journal of Molecular Graphics and Modelling",
+   "volume": "119",
+   "articleNumber": "108399",
+   "year": 2023,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Graphene",
+    "Hydrogen Storage"
+   ],
+   "keywords": [
+    "graphene",
+    "hydrogen adsorption",
+    "Ti doping"
+   ],
+   "citations": 14,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "sma-sms-2021",
+   "title": "Active and passive multicycle actuation characteristics of shape memory alloy-based adaptive composite structures",
+   "authors": "V. Choyal, S. Khan, P. S. S. Mani, I. A. Palani, P. Singh",
+   "journal": "Smart Materials and Structures",
+   "volume": "30",
+   "issue": "9",
+   "articleNumber": "095022",
+   "year": 2021,
+   "type": "Journal Article",
+   "category": "Computational Materials Science",
+   "tags": [
+    "Shape Memory Alloys",
+    "Composites",
+    "Adaptive Structures"
+   ],
+   "keywords": [
+    "SMA",
+    "composite",
+    "actuation"
+   ],
+   "citations": 12,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bn-superlattice-physe-2021",
+   "title": "Enhancement of piezoelectric and flexoelectric response of boron nitride sheet superlattices via interface and defect engineering",
+   "authors": "S. I. Kundalwal, V. K. Choyal, V. Choyal, S. K. Nevhal, N. Luhadiya",
+   "journal": "Physica E: Low-dimensional Systems and Nanostructures",
+   "volume": "127",
+   "articleNumber": "114563",
+   "year": 2021,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Boron Nitride",
+    "Piezoelectric",
+    "Flexoelectric"
+   ],
+   "keywords": [
+    "boron nitride",
+    "superlattice",
+    "piezoelectric"
+   ],
+   "citations": 27,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bn-graphene-acta-2021",
+   "title": "Flexoelectric effect in boron nitride–graphene heterostructures",
+   "authors": "S. I. Kundalwal, V. K. Choyal, V. Choyal",
+   "journal": "Acta Mechanica",
+   "volume": "232",
+   "issue": "10",
+   "pages": "3781–3800",
+   "year": 2021,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Heterostructures",
+    "Boron Nitride",
+    "Graphene"
+   ],
+   "keywords": [
+    "heterostructure",
+    "flexoelectric",
+    "boron nitride",
+    "graphene"
+   ],
+   "citations": 28,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bnnt-piezo-physe-2021",
+   "title": "Enhancing the piezoelectric properties of boron nitride nanotubes through defect engineering",
+   "authors": "S. I. Kundalwal, V. Choyal",
+   "journal": "Physica E: Low-dimensional Systems and Nanostructures",
+   "volume": "125",
+   "articleNumber": "114304",
+   "year": 2021,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Boron Nitride Nanotubes",
+    "Piezoelectric"
+   ],
+   "keywords": [
+    "BNNT",
+    "piezoelectric",
+    "defect engineering"
+   ],
+   "citations": 39,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bnnt-stonewales-acta-2020",
+   "title": "Effect of Stone–Wales defects on the mechanical behavior of boron nitride nanotubes",
+   "authors": "V. Choyal, S. I. Kundalwal",
+   "journal": "Acta Mechanica",
+   "volume": "231",
+   "issue": "10",
+   "pages": "4003–4018",
+   "year": 2020,
+   "type": "Journal Article",
+   "category": "MD",
+   "tags": [
+    "Molecular Dynamics",
+    "Boron Nitride Nanotubes",
+    "Defects"
+   ],
+   "keywords": [
+    "BNNT",
+    "Stone-Wales",
+    "mechanical properties"
+   ],
+   "citations": 32,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bn-carbon-doping-nano-2020",
+   "title": "Effect of carbon doping on electromechanical response of boron nitride nanosheets",
+   "authors": "S. I. Kundalwal, V. K. Choyal, N. Luhadiya, V. Choyal",
+   "journal": "Nanotechnology",
+   "volume": "31",
+   "issue": "40",
+   "articleNumber": "405710",
+   "year": 2020,
+   "type": "Journal Article",
+   "category": "DFT",
+   "tags": [
+    "DFT",
+    "Boron Nitride",
+    "Doping",
+    "Electromechanical"
+   ],
+   "keywords": [
+    "boron nitride",
+    "carbon doping",
+    "electromechanical"
+   ],
+   "citations": 28,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bnnt-thermal-nano-2020",
+   "title": "Transversely isotropic elastic properties of multi-walled boron nitride nanotubes under a thermal environment",
+   "authors": "V. Choyal, S. I. Kundalwal",
+   "journal": "Nanotechnology",
+   "volume": "31",
+   "issue": "39",
+   "articleNumber": "395707",
+   "year": 2020,
+   "type": "Journal Article",
+   "category": "MD",
+   "tags": [
+    "Molecular Dynamics",
+    "Boron Nitride Nanotubes",
+    "Elastic Properties"
+   ],
+   "keywords": [
+    "BNNT",
+    "elastic properties",
+    "thermal"
+   ],
+   "citations": 27,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "bnnt-vacancy-cms-2019",
+   "title": "Effect of atom vacancies on elastic and electronic properties of transversely isotropic boron nitride nanotubes: a comprehensive computational study",
+   "authors": "V. Choyal, V. K. Choyal, S. I. Kundalwal",
+   "journal": "Computational Materials Science",
+   "volume": "156",
+   "pages": "332–345",
+   "year": 2019,
+   "type": "Journal Article",
+   "category": "Computational Materials Science",
+   "tags": [
+    "DFT",
+    "Boron Nitride Nanotubes",
+    "Defects"
+   ],
+   "keywords": [
+    "BNNT",
+    "vacancy",
+    "electronic properties"
+   ],
+   "citations": 58,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "cnt-vacancy-acta-2018",
+   "title": "Transversely isotropic elastic properties of carbon nanotubes containing vacancy defects using MD",
+   "authors": "S. I. Kundalwal, V. Choyal",
+   "journal": "Acta Mechanica",
+   "volume": "229",
+   "issue": "6",
+   "pages": "2571–2584",
+   "year": 2018,
+   "type": "Journal Article",
+   "category": "MD",
+   "tags": [
+    "Molecular Dynamics",
+    "Carbon Nanotubes",
+    "Elastic Properties"
+   ],
+   "keywords": [
+    "carbon nanotubes",
+    "vacancy",
+    "elastic properties"
+   ],
+   "citations": 83,
+   "featured": false,
+   "highlighted": false
+  },
+  {
+   "id": "hybrid-jmbm-2017",
+   "title": "Interfacial characteristics of hybrid nanocomposite under thermomechanical loading",
+   "authors": "V. Choyal, S. I. Kundalwal",
+   "journal": "Journal of the Mechanical Behavior of Materials",
+   "volume": "26",
+   "issue": "3-4",
+   "pages": "95–103",
+   "year": 2017,
+   "type": "Journal Article",
+   "category": "Computational Materials Science",
+   "tags": [
+    "Nanocomposites",
+    "Thermomechanical",
+    "Interfaces"
+   ],
+   "keywords": [
+    "nanocomposite",
+    "interface",
+    "thermomechanical"
+   ],
+   "citations": 12,
+   "featured": false,
+   "highlighted": false
+  }
+ ],
+ "presentations": [],
+ "people": {
+  "current": [
+   {
+    "id": "current-example",
+    "name": "Example Student",
+    "role": "PhD Scholar",
+    "since": 2025,
+    "topic": "Example entry: Mg²⁺ migration in amorphous V₂O₅ cathodes. Replace or delete this in the dashboard.",
+    "photo": "images/people/example-member.webp",
+    "email": "example@nitw.ac.in",
+    "scholar": "https://scholar.google.com/",
+    "orcid": "0000-0000-0000-0000",
+    "linkedin": "https://www.linkedin.com/",
+    "github": "https://github.com/"
+   }
+  ],
+  "interns": [
+   {
+    "id": "interns-example",
+    "name": "Example Intern",
+    "institution": "Example Institute of Technology",
+    "project": "Example entry: elastic constants of Ni₃Al from DFT",
+    "period": "May–Jul 2026",
+    "year": 2026,
+    "linkedin": "https://www.linkedin.com/",
+    "github": "https://github.com/"
+   }
+  ],
+  "alumni": [
+   {
+    "id": "alumni-example",
+    "name": "Example Alumnus",
+    "degree": "M.Tech",
+    "thesis": "Example entry: machine-learned potentials for A₃B intermetallics",
+    "years": "2023–2025",
+    "now": "PhD student, example university",
+    "photo": "images/people/example-alumnus.webp",
+    "scholar": "https://scholar.google.com/",
+    "researchgate": "https://www.researchgate.net/",
+    "linkedin": "https://www.linkedin.com/"
+   }
+  ],
+  "pi": [
+   {
+    "name": "Dr. Vijay Choyal"
+   }
+  ]
+ },
+ "apps": []
+}

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MATIS Studio · Website dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e2a4a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6' transform='translate(4 4)'%3E%3Ccircle cx='12' cy='12' r='1.2' fill='%23fff'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4.2'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4.2' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4.2' transform='rotate(-60 12 12)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Source Serif';font-weight:600;font-display:swap;src:url(../fonts/serif-600.woff2) format('woff2')}
+:root{--navy:#15181d;--navy2:#15181d;--blue:#1747c9;--blue-soft:#e9efff;--ink:#15181d;--mut:#6a707c;--line:#e7e5e0;--bg:#f7f6f2;--card:#fff;--ok:#0f9d63;--warn:#c47a00;--bad:#d93848;--r:14px;--sh:0 1px 2px rgba(20,33,63,.06),0 8px 24px -12px rgba(20,33,63,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Source Serif',Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13.5px;min-height:40px;transition:.15s}
+.btn:hover{border-color:#c9d3e4;background:#fafbfe}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#0d2a7a}
+.btn.dark{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.danger{color:var(--bad)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg,.ico{width:16px;height:16px;flex:none}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;font-weight:600;color:var(--mut)}
+.field label b{color:var(--bad);font-weight:600}
+.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:15px;min-height:42px}
+.in:focus,.btn:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,122,224,.18)}
+textarea.in{resize:vertical;min-height:90px}
+.hint{font-size:12px;color:var(--mut)}
+/* connect */
+#connect{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 80% -10%,#dbe9fd 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#e3e9ff 0,transparent 55%),var(--bg)}
+.cbox{width:min(980px,100%);display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--line)}
+.cart{background:var(--navy);color:#fff;padding:40px;position:relative;overflow:hidden}
+.cart h1{font-size:30px;line-height:1.1;margin-top:28px}
+.cart p{color:#c5cee3;margin:14px 0 0;max-width:36ch}
+.cart ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.cart li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;color:#dbe3f3;font-size:13.5px}
+.cart li:before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);font-weight:600;font-size:12px}
+.cart li a{color:#9cc6ff}
+.cart svg.lat{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:.18}
+.cform{padding:40px;display:grid;gap:16px;align-content:center}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,Inter,sans-serif;font-weight:600}
+.brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff}
+.brand small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.err{color:var(--bad);font-size:13px;font-weight:500}
+/* app */
+#app{display:grid;grid-template-columns:240px 1fr;height:100%}
+.side{background:var(--navy);color:#cbd4e6;display:flex;flex-direction:column;padding:20px 14px;gap:22px}
+.side .brand{color:#fff;padding:0 8px}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:inherit;padding:11px 12px;border-radius:10px;font-weight:500;text-align:left}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button[aria-current=true]{background:rgba(255,255,255,.1);color:#fff}
+.nav .n{margin-left:auto;font-size:11px;background:rgba(255,255,255,.12);padding:1px 8px;border-radius:99px}
+.side .foot{margin-top:auto;font-size:12px;padding:0 8px;display:grid;gap:8px}
+.side .foot code{color:#fff;font-size:12px;word-break:break-all}
+.side .foot button{border:0;background:none;color:#9cc6ff;padding:0;text-align:left;font-size:12px}
+.main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top h2{font-size:19px}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:#eef2f8;color:var(--mut)}
+.pill.dirty{background:#fff4e0;color:var(--warn)}
+.pill.ok{background:#e4f6ee;color:var(--ok)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.view{padding:26px 28px 60px;overflow:auto;flex:1}
+.wrap{max-width:1180px;margin:0 auto}
+/* overview */
+.hero{background:linear-gradient(120deg,var(--navy2),#2a4c8f 60%,var(--blue));color:#fff;border-radius:20px;padding:28px 30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero h1{font-size:26px}
+.hero p{margin:6px 0 0;color:#d6e2f7}
+.hero .sp{flex:1}
+.hero a.btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.tile b{display:block;font-family:Poppins,Inter,sans-serif;font-size:28px;font-weight:600;line-height:1.1}
+.tile span{color:var(--mut);font-size:12.5px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.panel h3{font-size:15px;margin-bottom:12px}
+.acts{display:grid;gap:10px}
+.act{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;text-align:left}
+.act:hover{border-color:var(--blue);background:var(--blue-soft)}
+.act i svg{width:20px;height:20px}.act i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--blue-soft);color:var(--blue);flex:none}
+.act b{display:block}
+.act span{color:var(--mut);font-size:12.5px}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hist li{display:grid;grid-template-columns:10px 1fr;gap:12px;font-size:13px}
+.hist li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:6px}
+.hist small{color:var(--mut)}
+/* lists */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.bar .in{width:auto;flex:1 1 220px}
+.bar select.in{flex:0 1 180px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,33,63,.04)}
+.row:hover{border-color:#c9d3e4}
+.row .yr{font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:15px;color:var(--navy2);width:48px;text-align:center}
+.row h4{margin:0;font-size:14.5px;font-weight:600;line-height:1.35}
+.row p{margin:3px 0 0;color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:#eef2f8;color:var(--mut)}
+.chip.a{background:var(--blue-soft);color:var(--blue)}
+.chip.s{background:#fff4e0;color:var(--warn)}
+.ra{display:flex;gap:4px}
+.ib{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--mut)}
+.ib:hover{background:#f0f3f9;color:var(--ink)}
+.ib.on{color:#e0a100}
+.ib.del:hover{color:var(--bad);background:#fdeef0}
+.ib svg{width:17px;height:17px}
+.empty{text-align:center;padding:50px 20px;color:var(--mut);background:#fff;border:1px dashed #cfd8e8;border-radius:var(--r)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,22,42,.38);z-index:20;display:flex;justify-content:flex-end}
+.drawer{width:min(620px,100%);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 60px -20px rgba(0,0,0,.3);animation:sl .22s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:0}}@keyframes fd{from{opacity:0;margin-top:-8px}}
+.drawer header{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:17px;flex:1}
+.drawer .body{padding:22px;overflow:auto;display:grid;gap:16px;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start}
+.drawer .body>.field{grid-column:span 6}
+.drawer .body>.f3{grid-column:span 3}
+.drawer .body>.f2{grid-column:span 2}
+.drawer footer{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;font-size:13.5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.preview{grid-column:span 6;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f4f6fa}
+.preview iframe{width:100%;height:330px;border:0;display:block}
+.preview p{margin:0;padding:8px 12px;font-size:11.5px;color:var(--mut);border-bottom:1px solid var(--line);background:#fff}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(14,22,42,.45);display:grid;place-items:center;padding:20px}
+.modal>div{background:#fff;border-radius:18px;width:min(460px,100%);padding:24px;box-shadow:var(--sh);display:grid;gap:14px}
+.modal h3{font-size:17px}
+.modal p{margin:0;color:var(--mut)}
+.modal .btns{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.prog{height:6px;border-radius:9px;background:#eef2f8;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+/* page editor */
+.ped{display:grid;grid-template-rows:auto 1fr;height:100%;gap:14px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ptabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:600;font-size:13px}
+.ptabs button[aria-current=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.ptabs .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;border-radius:0;padding:7px 12px;background:transparent;font-weight:600;font-size:12.5px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--blue-soft);color:var(--blue)}
+.stage{position:relative;background:#e9edf4;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:520px;display:flex;justify-content:center}
+.stage iframe{border:0;height:100%;width:100%;background:#fff;transition:width .25s}
+.tb{position:absolute;z-index:6;display:flex;gap:2px;background:var(--navy);border-radius:10px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);transform:translateY(-100%)}
+.tb button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#fff;border-radius:7px;padding:6px 9px;font-size:12px;font-weight:600}
+.tb button:hover{background:rgba(255,255,255,.14)}
+.tb svg{width:15px;height:15px}
+.tb .lab{color:#9fb0cf;font-size:11px;padding:6px 8px 6px 6px;font-weight:600}
+.hl{position:absolute;z-index:5;pointer-events:none;border:2px solid var(--blue);border-radius:10px;background:rgba(31,122,224,.05)}
+.tip{position:absolute;left:16px;bottom:16px;z-index:6;background:var(--navy);color:#fff;font-size:12.5px;padding:10px 14px;border-radius:10px;max-width:420px;box-shadow:var(--sh)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px;box-shadow:var(--sh);max-width:min(520px,92vw);font-size:13.5px;animation:fd .2s}
+.toast a{color:#9cc6ff}
+@media (max-width:900px){#app{grid-template-columns:1fr}.side{flex-direction:row;align-items:center;padding:10px 12px;overflow-x:auto}.side .brand small,.side .foot{display:none}.nav{display:flex}.nav button{padding:8px 10px;white-space:nowrap}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.cbox{grid-template-columns:1fr}.top,.view{padding-left:16px;padding-right:16px}.cart{padding:28px}.cform{padding:28px}}
+
+.ptabs2{display:inline-flex;margin-bottom:14px}.ptabs2 small{color:var(--mut);font-weight:500;margin-left:4px}
+.phf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.phv{width:64px;height:64px;border-radius:6px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:#b9b6ae}.phv svg{width:34px;height:34px}.phv img{width:100%;height:100%;object-fit:cover}.phv.wide{width:112px}
+</style>
+</head>
+<body>
+
+<!-- ============ CONNECT ============ -->
+<section id="connect" hidden>
+  <div class="cbox">
+    <div class="cart">
+      <div class="brand"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2-2-.1-7.3-4.6-11.8S6 1.8 3.8 3.8C1.8 5.8 3.9 11.1 8.4 15.6s9.8 6.6 11.8 4.6Z"/><path d="M15.7 15.6c4.5-4.5 6.6-9.8 4.6-11.8S12.9 3.9 8.4 8.4 1.8 18.2 3.8 20.2s7.4-.1 11.9-4.6Z"/></svg></i><span>MATIS Studio<small>Website dashboard</small></span></div>
+      <h1>Edit the MATIS website without touching code.</h1>
+      <p>Add publications and talks, change any text, photos and cards, then publish with one click. The public site stays fast and static.</p>
+      <ol>
+        <li><span>Sign in to GitHub and open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>.</span></li>
+        <li><span>Resource owner: the account or organization that owns the website. Repository access: <b>Only select repositories</b> → the website. Permissions → <b>Contents: Read and write</b>.</span></li>
+        <li><span>Generate, copy the token, and paste it here. It stays on this computer only.</span></li>
+      </ol>
+      <svg class="lat" viewBox="0 0 300 300" fill="none" stroke="#fff"><g stroke-width="1"><path d="M20 40h260M50 110h260M20 180h260M50 250h260M20 40l30 70 30-70 30 70 30-70 30 70 30-70 30 70 30-70M50 110l30 70 30-70 30 70 30-70 30 70 30-70 30 70M20 180l30 70 30-70 30 70 30-70 30 70 30-70 30 70 30-70"/></g></svg>
+    </div>
+    <form class="cform" id="cform" autocomplete="off">
+      <h2 style="font-size:20px">Connect to the website</h2>
+      <div class="field"><label for="c-repo">GitHub repository <b>*</b></label><input class="in" id="c-repo" value="mu-dinesh-varma/matis-website" required placeholder="owner/repository" pattern="[\w.\-]+/[\w.\-]+"><span class="hint">For example: <code>mu-dinesh-varma/matis-website</code></span></div>
+      <div class="field"><label for="c-branch">Branch</label><input class="in" id="c-branch" value="main"></div>
+      <div class="field"><label for="c-token">Access token <b>*</b></label><input class="in" id="c-token" type="password" required placeholder="github_pat_…"></div>
+      <label class="chk"><input type="checkbox" id="c-remember" checked> Remember on this computer</label>
+      <div class="err" id="c-err" role="alert"></div>
+      <button class="btn pri" id="c-go" type="submit" style="justify-content:center;min-height:46px">Connect</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <aside class="side">
+    <div class="brand"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2-2-.1-7.3-4.6-11.8S6 1.8 3.8 3.8C1.8 5.8 3.9 11.1 8.4 15.6s9.8 6.6 11.8 4.6Z"/><path d="M15.7 15.6c4.5-4.5 6.6-9.8 4.6-11.8S12.9 3.9 8.4 8.4 1.8 18.2 3.8 20.2s7.4-.1 11.9-4.6Z"/></svg></i><span>MATIS Studio<small>Website dashboard</small></span></div>
+    <nav class="nav" id="nav">
+      <button data-view="overview" aria-current="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button data-view="pubs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Publications<span class="n" id="n-pubs">0</span></button>
+      <button data-view="pres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Presentations<span class="n" id="n-pres">0</span></button>
+      <button data-view="people"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>People<span class="n" id="n-people">0</span></button>
+      <button data-view="apps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Software<span class="n" id="n-apps">0</span></button>
+      <button data-view="pages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Page editor</button>
+    </nav>
+    <div class="foot"><span>Connected to</span><code id="f-repo"></code><button id="signout">Sign out of this computer</button></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <h2 id="v-title">Overview</h2>
+      <span class="pill" id="state"><i></i>Up to date</span>
+      <span class="sp"></span>
+      <button class="btn ghost" id="discard" disabled>Discard changes</button>
+      <button class="btn pri" id="publish" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>Publish</button>
+    </div>
+    <div class="view" id="view"></div>
+  </div>
+</div>
+
+<div id="layer"></div>
+
+<script>/* MATIS renderer (v2 minimal theme): content data -> HTML fragments. Pure string functions shared by the build and the dashboard. */
+var MATIS_RENDER = (function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = s => Array.isArray(s) ? s.filter(Boolean) : String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+  const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+  const PI = /\b(V\.\s?(K\.\s?)?Choyal|Vijay\s+(Kumar\s+)?Choyal)\b/g;
+  const authors = a => esc(a).replace(PI, '<b>$1</b>');
+  const venue = p => [p.volume ? ` ${esc(p.volume)}` : '', p.issue ? `(${esc(p.issue)})` : '', p.pages ? `, ${esc(p.pages)}` : p.articleNumber ? `, ${esc(p.articleNumber)}` : ''].join('');
+  const rv = i => ` data-rv${i ? ` data-w="${Math.min(i, 8) * 60}"` : ''}`;
+  const USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>';
+  const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const EL = new Set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi'.split(' '));
+  const isFormula = w => /\d/.test(w) && /[A-Z][a-z]?\d/.test(w) && (w.match(/[A-Z][a-z]?/g) || []).every(e => EL.has(e)) && /^(?:[A-Z][a-z]?\d*)+$/.test(w);
+  const chem = t => esc(t).replace(/\b[A-Za-z0-9]+\b/g, w => isFormula(w) ? w.replace(/([A-Za-z])(\d+)/g, '$1<sub>$2</sub>') : w);
+  const ext = (href, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '';
+  const area = c => ({ DFT: 'DFT', MD: 'Molecular dynamics', MLIP: 'ML potentials', 'Computational Materials Science': 'Comp. materials' })[c] || c;
+
+  function pubItem(p, i, plain) {
+    const s = [p.title, p.authors, p.journal, p.year, ...list(p.keywords), ...list(p.tags)].join(' ').toLowerCase();
+    const title = p.doiUrl ? `<a href="${esc(p.doiUrl)}" target="_blank" rel="noopener">${chem(p.title)}</a>` : chem(p.title);
+    const links = [ext(p.doiUrl, 'DOI'), ext(p.pdfUrl, 'PDF'), num(p.citations) != null ? `<span>Cited by ${num(p.citations)}</span>` : ''].filter(Boolean).join('');
+    return `<li class="pub"${plain ? '' : ` data-t="${esc(p.type)}" data-y="${esc(p.year)}" data-s="${esc(s)}"`}${rv(i)}><div class="cat" data-a="${esc(p.category)}">${esc(area(p.category))}<small>${esc(p.type)}</small></div>`
+      + `<div><h3>${title}</h3><p class="au">${authors(p.authors)}</p><p class="ve"><em>${esc(p.journal)}</em>${venue(p)} · ${esc(p.year)}</p>`
+      + (p.abstract && !plain ? `<p class="ab">${esc(p.abstract)}</p>` : '') + (links ? `<p class="links">${links}</p>` : '') + `</div></li>`;
+  }
+  const byYear = items => { const m = new Map(); for (const x of items) { const y = +x.year; (m.get(y) || m.set(y, []).get(y)).push(x); } return [...m.entries()].sort((a, b) => b[0] - a[0]); };
+  const timeline = (items, item, noun, empty) => `<p data-empty hidden class="empty"><b>No matches</b>${empty}</p>`
+    + byYear(items).map(([y, xs]) => `<div data-g><div class="yr"><h3>${y}</h3><span data-n="${noun}">${xs.length} ${xs.length === 1 ? noun : noun + 's'}</span></div><ol class="plist">${xs.map(item).join('')}</ol></div>`).join('');
+  const pubTimeline = pubs => timeline(pubs, (p, i) => pubItem(p, i), 'paper', 'Try a different search, type or year.');
+  const pubFeatured = pubs => `<ol class="plist">${pubs.map((p, i) => pubItem(p, i, true)).join('')}</ol>`;
+  function pubHighlight(p) {
+    if (!p) return '';
+    return `<div class="feature" data-rv><div><p class="kicker">Highlighted publication</p><h3>${p.doiUrl ? `<a href="${esc(p.doiUrl)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${chem(p.title)}</a>` : chem(p.title)}</h3>`
+      + `<p class="au" style="margin-top:12px;color:var(--ink2)">${authors(p.authors)}</p>${p.abstract ? `<p class="prose" style="margin-top:14px">${esc(p.abstract)}</p>` : ''}`
+      + `<p class="links">${ext(p.doiUrl, 'Read the paper (DOI)')}${ext(p.pdfUrl, 'PDF')}</p></div>`
+      + `<aside><em>${esc(p.journal)}</em><span>${p.volume ? `Vol. ${esc(p.volume)} · ` : ''}${esc(p.year)}</span>${num(p.citations) != null ? `<b>${num(p.citations)}</b><span>citations</span>` : ''}</aside></div>`;
+  }
+  function pubStats(pubs) {
+    const c = k => pubs.filter(p => p.category === k).length;
+    return {
+      total: pubs.length, journal: pubs.filter(p => p.type === 'Journal Article').length, conference: pubs.filter(p => p.type === 'Conference Paper').length,
+      citations: pubs.reduce((a, p) => a + (num(p.citations) || 0), 0), areas: new Set(pubs.map(p => p.category).filter(Boolean)).size,
+      'area:DFT': c('DFT'), 'area:MD': c('MD'), 'area:MLIP': c('MLIP'), 'area:CMS': c('Computational Materials Science'),
+    };
+  }
+  const chips = (vals, label = v => v, k = 't') => `<div class="chips" data-k="${k}">${vals.map((v, i) => `<button type="button" data-v="${esc(v)}"${i ? '' : ' class="on"'}>${esc(label(v))}</button>`).join('')}</div>`;
+  const filterYears = xs => [...new Set(xs.map(x => +x.year).filter(Boolean))].sort((a, b) => b - a).slice(0, 4).map(String);
+  const PUB_TYPES = ['Journal Article', 'Conference Paper', 'Book Chapter', 'Preprint'];
+  const tools = (kind, types, plural, xs) => `<div class="tools"><label class="search">${SEARCH}<input type="search" placeholder="Search ${kind} by title, author, venue or keyword" aria-label="Search ${kind}"></label>`
+    + `<div class="filters">${(t => t.length > 1 ? chips(['All', ...t], v => v === 'All' ? 'All types' : plural(v)) : '')(types.filter(t => xs.some(x => x.type === t)))}${chips(['All', ...filterYears(xs), 'Earlier'], v => v === 'All' ? 'All years' : v, 'y')}</div></div>`;
+  const pubTools = pubs => tools('publications', PUB_TYPES, v => v + 's', pubs);
+
+  const PRES_TYPES = ['Conference Talk', 'Invited Talk', 'Seminar', 'Poster', 'Workshop', 'Outreach'];
+  function presItem(p, i) {
+    const s = [p.title, p.presenter, p.conference, p.venue, p.location, p.year, ...list(p.tags)].join(' ').toLowerCase();
+    const links = [ext(p.slides, 'Slides'), ext(p.poster, 'Poster'), ext(p.video, 'Video'), ext(p.certificate, 'Certificate')].filter(Boolean).join('');
+    return `<li class="pub" data-t="${esc(p.type)}" data-y="${esc(p.year)}" data-s="${esc(s)}"${rv(i)}><div class="cat">${esc(p.type)}<small>${esc(p.date || '')}</small></div>`
+      + `<div><h3>${esc(p.title)}</h3><p class="au">${authors(p.presenter)}</p><p class="ve"><em>${esc(p.conference)}</em>${[p.venue, p.location].filter(Boolean).length ? ' · ' + esc([p.venue, p.location].filter(Boolean).join(', ')) : ''}</p>`
+      + (p.description ? `<p class="ab">${esc(p.description)}</p>` : '') + (links ? `<p class="links">${links}</p>` : '') + `</div></li>`;
+  }
+  const presSection = items => items.length
+    ? tools('presentations', PRES_TYPES, v => v === 'Outreach' ? v : v + 's', items) + `<div>${timeline([...items].sort((a, b) => b.year - a.year), presItem, 'talk', 'Try a different search, type or year.')}</div>`
+    : `<div class="empty"><b>Presentation records will be added soon</b>Conference talks, invited lectures, seminars, posters and workshops by MATIS members will appear here.</div>`;
+
+  /* profile links: small round icon buttons, shown only when filled in */
+  const IC = {
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+    website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3Z"/></svg>',
+    scholar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 9.5 5 11.6V16c0 1.9 3.1 4 7 4s7-2.1 7-4v-4.4l2-1.2V16h1.5V9.5L12 3Zm0 2.2 7.6 4.6L12 14.4 4.4 9.8 12 5.2Z"/></svg>',
+    orcid: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fff">iD</text></svg>',
+    linkedin: '<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#fff">in</text></svg>',
+    researchgate: '<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#fff">RG</text></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+  };
+  const LINKS = [['email', 'Email'], ['website', 'Website'], ['scholar', 'Google Scholar'], ['orcid', 'ORCID'], ['researchgate', 'ResearchGate'], ['linkedin', 'LinkedIn'], ['github', 'GitHub']];
+  const href = (k, v) => k === 'email' ? 'mailto:' + String(v).replace(/^mailto:/, '') : /^https?:\/\//.test(v) ? v : k === 'orcid' && /^\d{4}-/.test(v) ? 'https://orcid.org/' + v : 'https://' + String(v).replace(/^\/+/, '');
+  const icons = (x, cls = 'ic') => { const l = LINKS.filter(([k]) => (k === 'website' ? x.website || x.url : x[k])); return l.length ? `<p class="${cls}">${l.map(([k, n]) => `<a href="${esc(href(k, k === 'website' ? x.website || x.url : x[k]))}"${k === 'email' ? '' : ' target="_blank" rel="noopener"'} aria-label="${n}${x.name ? ' – ' + esc(x.name) : ''}" title="${n}" data-k="${k}">${IC[k]}</a>`).join('')}</p>` : ''; };
+  /* round photo cuts; initials on a tinted disc when there is no photo */
+  const initials = n => String(n || '?').replace(/^(dr|prof)\.?\s+/i, '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const hue = n => [...String(n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+  const avatar = (photo, name, size = 224) => `<div class="avatar" data-h="${hue(name)}">${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" width="${size}" height="${size}" loading="lazy" decoding="async">` : `<span aria-hidden="true">${esc(initials(name))}</span>`}</div>`;
+  const people = xs => xs.length
+    ? `<div class="people">${xs.map((m, i) => `<article class="person"${rv(i)}>${avatar(m.photo, m.name)}<h3>${esc(m.name)}</h3><p class="rl">${esc(m.role)}${m.since ? ` · since ${esc(m.since)}` : ''}</p>${m.topic ? `<p>${esc(m.topic)}</p>` : ''}${icons(m)}</article>`).join('')}</div>`
+    : `<div class="empty"><b>Members will be listed here</b>PhD scholars, M.Tech and B.Tech students currently working in the group.</div>`;
+  const table = (cols, rows, emptyTitle, emptyText) => rows.length
+    ? `<table class="tbl"><thead><tr>${cols.map(c => `<th scope="col">${c[1]}</th>`).join('')}<th scope="col"><span class="sr">Profiles</span></th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="who">${avatar(r.photo, r.name, 88)}${esc(r.name)}</span></td>${cols.slice(1).map(c => `<td data-l="${c[1]}">${esc(r[c[0]] || '—')}</td>`).join('')}<td class="pl">${icons(r)}</td></tr>`).join('')}</tbody></table>`
+    : `<div class="empty"><b>${emptyTitle}</b>${emptyText}</div>`;
+  const interns = xs => table([['name', 'Name'], ['institution', 'Home institution'], ['project', 'Project'], ['period', 'Period']], [...xs].sort((a, b) => (b.year || 0) - (a.year || 0)), 'Interns will be listed here', 'Summer and semester research interns hosted by MATIS.');
+  const alumni = xs => table([['name', 'Name'], ['degree', 'Degree'], ['thesis', 'Thesis / project'], ['years', 'Years'], ['now', 'Now at']], [...xs].sort((a, b) => String(b.years || '').localeCompare(String(a.years || ''))), 'Alumni will be listed here', 'Former students of the group and where they went next.');
+  const piOf = c => ((c.people || {}).pi || [])[0] || { name: 'Dr. Vijay Choyal' };
+  const piPhoto = pi => avatar(pi.photo, pi.name, 440);
+  const piLinks = pi => icons(pi, 'ic lg') || `<p class="ic lg"><a href="contact.html" aria-label="Contact" title="Contact" data-k="email">${IC.email}</a></p>`;
+  const peopleStats = c => ({ current: (c.people?.current || []).length, interns: (c.people?.interns || []).length, alumni: (c.people?.alumni || []).length });
+
+  const APP_STATUS = ['Live', 'Beta', 'Coming soon'];
+  const apps = xs => xs.length
+    ? `<div class="apps">${xs.map((x, i) => `<article class="app"${rv(i)}>${x.image ? `<img src="${esc(x.image)}" alt="Screenshot of ${esc(x.name)}" width="960" height="540" loading="lazy" decoding="async">` : `<div class="ph" aria-hidden="true">${esc((x.name || '?').trim().slice(0, 1))}</div>`}`
+      + `<div class="bd"><p class="st${x.status === 'Live' ? ' open' : ''}">${esc(x.status || 'Live')}</p><h3>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</h3><p>${esc(x.description)}</p>`
+      + `${list(x.tags).length ? `<p class="tg">${list(x.tags).map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}`
+      + `<p class="links">${ext(x.url, 'Open app ↗')}${ext(x.code, 'Source code')}${ext(x.paper, 'Paper')}</p></div></article>`).join('')}</div>`
+    : `<div class="empty"><b>Web apps will be listed here</b>Interactive tools, machine-learning models and workflows developed by the group will appear on this page as they are released.</div>`;
+
+  /* every region of every page, from content.json */
+  function regions(c) {
+    const pubs = [...(c.publications || [])].sort((a, b) => b.year - a.year);
+    const P = c.people || {};
+    return {
+      'pubs-featured': pubFeatured(pubs.filter(p => p.featured).slice(0, 3)),
+      'pub-tools': pubTools(pubs), pubs: pubTimeline(pubs),
+      'pub-highlight': pubHighlight(pubs.find(p => p.highlighted) || pubs.find(p => p.featured) || pubs[0]),
+      pres: presSection(c.presentations || []),
+      apps: apps(c.apps || []), 'pi-photo': piPhoto(piOf(c)), 'pi-links': piLinks(piOf(c)), 'people-current': people(P.current || []), 'people-interns': interns(P.interns || []), 'people-alumni': alumni(P.alumni || []),
+      stats: { ...pubStats(pubs), ...peopleStats(c) },
+    };
+  }
+  return { esc, USER, LINKS, regions, apps, APP_STATUS, pubItem, presItem, people, interns, alumni, PUB_TYPES, PRES_TYPES, area };
+})();
+if (typeof module !== 'undefined') module.exports = MATIS_RENDER;
+</script>
+<script>
+{
+const R = MATIS_RENDER, esc = R.esc;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const PAGES = [['index.html', 'Home'], ['research.html', 'Research'], ['publications.html', 'Publications'], ['people.html', 'People'], ['software.html', 'Software'], ['presentations.html', 'Presentations'], ['join.html', 'Join'], ['contact.html', 'Contact'], ['404.html', '404 page']];
+const PUB_TYPES = ['Journal Article', 'Conference Paper', 'Book Chapter', 'Preprint'];
+const PUB_CATS = ['DFT', 'MD', 'MLIP', 'Computational Materials Science'];
+const ICON = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  starOn: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  grad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+};
+
+/* ---------------- state ---------------- */
+const S = {
+  repo: '', branch: 'main', token: '',
+  headSha: '', files: {},          // path -> original text (as loaded)
+  content: null, content0: '',     // content.json (working copy + original string)
+  docs: {},                         // page -> working HTML string (visual edits)
+  uploads: {},                      // path -> Blob (new images)
+  blobs: {},                        // repo path -> object URL (fonts, images for previews)
+  view: 'overview', page: 'index.html', history: [],
+};
+const KEY = 'matis-studio';
+const saveCfg = remember => { const c = { repo: S.repo, branch: S.branch, token: S.token }; if (remember) localStorage.setItem(KEY, JSON.stringify(c)); else sessionStorage.setItem(KEY, JSON.stringify(c)); };
+const loadCfg = () => { try { return JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || 'null'); } catch { return null; } };
+const draftKey = () => `${KEY}:draft:${S.repo}:${S.branch}`;
+
+/* ---------------- GitHub ---------------- */
+async function gh(path, opt = {}, raw) {
+  const r = await fetch(`https://api.github.com/repos/${S.repo}${path}`, { ...opt, headers: { Authorization: `Bearer ${S.token}`, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return raw === 'blob' ? r.blob() : raw ? r.text() : r.json();
+}
+const getText = p => gh(`/contents/${p.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(S.branch)}`, {}, true);
+const getBlob = p => gh(`/contents/${p.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(S.branch)}`, {}, 'blob');
+const b64 = async blob => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+
+async function loadSite() {
+  const ref = await gh(`/git/ref/heads/${encodeURIComponent(S.branch)}`);
+  S.headSha = ref.object.sha;
+  const texts = await Promise.all(['content.json', ...PAGES.map(p => p[0])].map(p => getText(p).then(t => [p, t])));
+  for (const [p, t] of texts) S.files[p] = t;
+  S.content0 = S.files['content.json'];
+  S.content = JSON.parse(S.content0);
+  S.content.publications ||= []; S.content.presentations ||= []; S.content.apps ||= []; S.content.people ||= {}; for (const k of ['current', 'interns', 'alumni']) S.content.people[k] ||= []; if (!S.content.people.pi || !S.content.people.pi.length) S.content.people.pi = [{ name: 'Dr. Vijay Choyal' }];
+  for (const [p] of PAGES) S.docs[p] = S.files[p];
+  const fonts = ['fonts/inter.woff2', 'fonts/serif-600.woff2', 'fonts/serif-italic.woff2'];
+  await Promise.all(fonts.map(f => getBlob(f).then(b => S.blobs[f] = URL.createObjectURL(b)).catch(() => {})));
+  gh(`/commits?sha=${encodeURIComponent(S.branch)}&per_page=6`).then(h => { S.history = h; if (S.view === 'overview') show('overview'); }).catch(() => {});
+  // restore an unsaved draft from this computer
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey()) || 'null');
+    if (d && d.base === S.headSha) { S.content = d.content; Object.assign(S.docs, d.docs); toast('Restored your unsaved changes from last time.'); }
+    else if (d) localStorage.removeItem(draftKey());
+  } catch {}
+}
+
+/* ---------------- page generation ---------------- */
+function generate(page, html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const G = R.regions(S.content);
+  for (const el of doc.querySelectorAll('[data-region]')) if (el.dataset.region in G) el.innerHTML = G[el.dataset.region];
+  for (const s of doc.querySelectorAll('[data-stat]')) if (s.dataset.stat in G.stats) s.textContent = G.stats[s.dataset.stat];
+  return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+}
+function changedFiles() {
+  const out = {};
+  const c = JSON.stringify(S.content, null, 1);
+  if (c !== S.content0) out['content.json'] = c;
+  for (const [p] of PAGES) { const g = generate(p, S.docs[p]); if (g !== S.files[p] && norm(g) !== norm(S.files[p])) out[p] = g; }
+  for (const p in S.uploads) out[p] = S.uploads[p];
+  return out;
+}
+const norm = h => { const d = new DOMParser().parseFromString(h, 'text/html'); for (const e of d.querySelectorAll('*')) { const a = [...e.attributes].map(x => [x.name, x.value]).sort((x, y) => x[0] < y[0] ? -1 : 1); for (const [n] of a) e.removeAttribute(n); for (const [n, v] of a) e.setAttribute(n, v); } return d.documentElement.outerHTML; };
+let dirtyN = 0;
+function markDirty() {
+  const n = (JSON.stringify(S.content, null, 1) !== S.content0 ? 1 : 0) + PAGES.filter(([p]) => S.docs[p] !== S.files[p]).length + Object.keys(S.uploads).length;
+  dirtyN = n;
+  const st = $('#state');
+  st.className = 'pill' + (n ? ' dirty' : ' ok'); st.innerHTML = `<i></i>${n ? 'Unpublished changes' : 'Up to date'}`;
+  $('#publish').disabled = $('#discard').disabled = !n;
+  $('#n-pubs').textContent = S.content.publications.length; $('#n-pres').textContent = S.content.presentations.length; $('#n-apps').textContent = S.content.apps.length; $('#n-people').textContent = ['current', 'interns', 'alumni'].reduce((a, k) => a + S.content.people[k].length, 0);
+  try { if (n) localStorage.setItem(draftKey(), JSON.stringify({ base: S.headSha, content: S.content, docs: Object.fromEntries(PAGES.filter(([p]) => S.docs[p] !== S.files[p]).map(([p]) => [p, S.docs[p]])) })); else localStorage.removeItem(draftKey()); } catch {}
+}
+
+/* ---------------- publish ---------------- */
+async function publish() {
+  syncFrame();
+  const files = changedFiles();
+  const names = Object.keys(files);
+  if (!names.length) { toast('Nothing to publish.'); markDirty(); return; }
+  const m = modal(`<h3>Publish changes</h3><p>${names.length} file${names.length > 1 ? 's' : ''} will be updated: ${names.map(esc).join(', ')}.</p>
+    <div class="field"><label for="msg">Short note (shown in history)</label><input class="in" id="msg" value="${esc(summary())}"></div>
+    <div class="prog" hidden><i></i></div><div class="err" role="alert"></div>
+    <div class="btns"><button class="btn" data-x>Cancel</button><button class="btn pri" data-go>Publish now</button></div>`);
+  $('[data-go]', m).onclick = async () => {
+    const bar = $('.prog', m), err = $('.err', m), go = $('[data-go]', m);
+    bar.hidden = false; go.disabled = true; err.textContent = '';
+    const step = (i, n) => $('i', bar).style.width = (100 * i / n) + '%';
+    try {
+      const ref = await gh(`/git/ref/heads/${encodeURIComponent(S.branch)}`);
+      if (ref.object.sha !== S.headSha) throw Object.assign(new Error('Someone else published changes since you opened the dashboard. Reload to get their version, then redo your edits.'), { conflict: true });
+      const base = await gh(`/git/commits/${S.headSha}`);
+      const tree = []; let i = 0;
+      for (const p of names) {
+        const v = files[p], body = v instanceof Blob ? { content: await b64(v), encoding: 'base64' } : { content: v, encoding: 'utf-8' };
+        const b = await gh('/git/blobs', { method: 'POST', body: JSON.stringify(body) });
+        tree.push({ path: p, mode: '100644', type: 'blob', sha: b.sha }); step(++i, names.length + 2);
+      }
+      const t = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+      const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: $('#msg', m).value || 'Update website', tree: t.sha, parents: [S.headSha] }) });
+      step(names.length + 1, names.length + 2);
+      await gh(`/git/refs/heads/${encodeURIComponent(S.branch)}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+      step(1, 1);
+      S.headSha = c.sha;
+      for (const p of names) if (!(files[p] instanceof Blob)) S.files[p] = files[p];
+      S.content0 = JSON.stringify(S.content, null, 1); S.files['content.json'] = S.content0;
+      for (const [p] of PAGES) S.docs[p] = S.files[p];
+      for (const p in S.uploads) S.blobs[p] ||= URL.createObjectURL(S.uploads[p]);
+      S.uploads = {};
+      close(m); markDirty();
+      toast(`Published. The live site updates in about a minute. <a href="https://github.com/${esc(S.repo)}/commit/${c.sha}" target="_blank" rel="noopener">View change</a>`, 8000);
+      gh(`/commits?sha=${encodeURIComponent(S.branch)}&per_page=6`).then(h => { S.history = h; if (S.view === 'overview') show('overview'); }).catch(() => {});
+      if (S.view === 'pages') openPage(S.page);
+    } catch (e) {
+      go.disabled = false; bar.hidden = true;
+      err.innerHTML = esc(e.status === 401 || e.status === 403 ? 'GitHub refused the change. Check that your token has "Contents: Read and write" on this repository.' : e.message)
+        + (e.conflict ? ' <button class="btn" style="margin-top:8px" onclick="location.reload()">Reload</button>' : '');
+    }
+  };
+}
+function summary() {
+  const a = [];
+  const old = JSON.parse(S.content0 || '{}');
+  const d = (k, n) => { const x = (S.content[k] || []).length - (old[k] || []).length; if (x > 0) a.push(`add ${x} ${n}${x > 1 ? 's' : ''}`); else if (x < 0) a.push(`remove ${-x} ${n}${x < -1 ? 's' : ''}`); else if (JSON.stringify(S.content[k]) !== JSON.stringify(old[k])) a.push(`edit ${n}s`); };
+  d('publications', 'publication'); d('presentations', 'presentation');
+  const pg = PAGES.filter(([p]) => S.docs[p] !== S.files[p]).map(p => p[1]);
+  if (pg.length) a.push('edit ' + pg.join(', ') + ' page' + (pg.length > 1 ? 's' : ''));
+  if (Object.keys(S.uploads).length) a.push('new photo');
+  return 'Website: ' + (a.join('; ') || 'update');
+}
+
+/* ---------------- UI helpers ---------------- */
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; $('#layer').append(m); $$('[data-x]', m).forEach(b => b.onclick = () => close(m)); m.addEventListener('mousedown', e => { if (e.target === m) close(m); }); setTimeout(() => ($('input,select,textarea,[data-go]', m) || {}).focus?.(), 30); return m; }
+function close(m) { m.remove(); }
+function confirmBox(title, text, okLabel = 'Delete') { return new Promise(res => { const m = modal(`<h3>${title}</h3><p>${text}</p><div class="btns"><button class="btn" data-x>Cancel</button><button class="btn pri" data-go style="background:var(--bad);border-color:var(--bad)">${okLabel}</button></div>`); $('[data-x]', m).addEventListener('click', () => res(false)); $('[data-go]', m).onclick = () => { close(m); res(true); }; }); }
+let tt; function toast(html, ms = 4500) { $$('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; document.body.append(t); clearTimeout(tt); tt = setTimeout(() => t.remove(), ms); }
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : new Date(d).toLocaleDateString(); };
+const siteUrl = () => { const [o, n] = S.repo.split('/'); return n.toLowerCase() === `${o.toLowerCase()}.github.io` ? `https://${n}/` : `https://${o}.github.io/${n}/`; };
+
+/* ---------------- views ---------------- */
+function show(v) {
+  if (S.view === 'pages' && v !== 'pages') syncFrame();
+  S.view = v;
+  $$('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v));
+  $('#v-title').textContent = { overview: 'Overview', pubs: 'Publications', pres: 'Presentations', people: 'People', apps: 'Software', pages: 'Page editor' }[v];
+  ({ overview: vOverview, pubs: () => vList('pubs'), pres: () => vList('pres'), people: () => vList(peopleTab), apps: () => vList('apps'), pages: vPages })[v]();
+}
+
+function vOverview() {
+  const pubs = S.content.publications, st = R.regions(S.content).stats;
+  $('#view').innerHTML = `<div class="wrap">
+    <div class="hero"><div><h1>Welcome back</h1><p>Make changes, check them, then press Publish. The website updates itself about a minute later.</p></div><span class="sp"></span><a class="btn" href="${esc(siteUrl())}" target="_blank" rel="noopener">Open live website ↗</a></div>
+    <div class="tiles">
+      <div class="tile"><b>${pubs.length}</b><span>Publications</span></div>
+      <div class="tile"><b>${st.citations}</b><span>Total citations</span></div>
+      <div class="tile"><b>${S.content.presentations.length}</b><span>Presentations</span></div>
+      <div class="tile"><b>${st.current}</b><span>Current members</span></div>
+      <div class="tile"><b>${st.interns}</b><span>Interns</span></div>
+      <div class="tile"><b>${st.alumni}</b><span>Alumni</span></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Quick actions</h3><div class="acts">
+        <button class="act" data-a="pub"><i>${ICON.plus}</i><div><b>Add a publication</b><span>Appears in the timeline, filters, counts and (if starred) on the home page.</span></div></button>
+        <button class="act" data-a="pres"><i>${ICON.plus}</i><div><b>Add a presentation</b><span>Talks, posters, seminars and workshops.</span></div></button>
+        <button class="act" data-a="member"><i>${ICON.plus}</i><div><b>Add a student or member</b><span>Name, role, research topic and photo on the People page.</span></div></button>
+        <button class="act" data-a="intern"><i>${ICON.plus}</i><div><b>Add an intern</b><span>Interns are listed with their institution, project and period.</span></div></button>
+        <button class="act" data-a="alum"><i>${ICON.plus}</i><div><b>Add an alumnus</b><span>Former students with degree, thesis, where they are now, photo and profile links.</span></div></button>
+        <button class="act" data-a="app"><i>${ICON.plus}</i><div><b>Add a web app</b><span>Name, description, links and a screenshot on the Software page.</span></div></button>
+        <button class="act" data-a="text"><i>${ICON.edit}</i><div><b>Edit any page text</b><span>Click on text, cards, links or photos right on the page.</span></div></button>
+      </div></div>
+      <div class="panel"><h3>Recent changes</h3>${S.history.length ? `<ul class="hist">${S.history.map(c => `<li><div><b>${esc(c.commit.message.split('\n')[0])}</b><br><small>${esc(c.commit.author.name)} · ${ago(c.commit.author.date)}</small></div></li>`).join('')}</ul>` : '<p class="hint">Loading history…</p>'}</div>
+    </div></div>`;
+  $$('[data-a]').forEach(b => b.onclick = () => ({ pub: () => { show('pubs'); editItem('pubs', -1); }, pres: () => { show('pres'); editItem('pres', -1); }, member: () => { peopleTab = 'current'; show('people'); editItem('current', -1); }, intern: () => { peopleTab = 'interns'; show('people'); editItem('interns', -1); }, alum: () => { peopleTab = 'alumni'; show('people'); editItem('alumni', -1); }, app: () => { show('apps'); editItem('apps', -1); }, text: () => show('pages') })[b.dataset.a]());
+}
+
+/* ---- publications / presentations lists ---- */
+const ROLES = ['Postdoctoral Researcher', 'PhD Scholar', 'Research Scholar', 'M.Tech Student', 'B.Tech Student', 'Project Staff'];
+const chip = (t, c = '') => t !== '' && t != null ? `<span class="chip ${c}">${esc(t)}</span>` : '';
+const PL = () => S.content.people;
+const KIND = {
+  pubs: { arr: () => S.content.publications, one: 'publication', many: 'publications', page: 'publications.html', sorted: 1, types: PUB_TYPES, tkey: 'type', yr: p => p.year, title: p => p.title, sub: p => [p.journal, p.authors].filter(Boolean).join(' · '), chips: p => [chip(p.category, 'a'), chip(p.type), p.citations !== '' && p.citations != null ? chip(p.citations + ' citations') : '', p.highlighted ? chip('Highlighted', 's') : ''].join(''), card: o => `<ol class="plist">${R.pubItem(o, 0, true)}</ol>` },
+  pres: { arr: () => S.content.presentations, one: 'presentation', many: 'presentations', page: 'presentations.html', sorted: 1, types: R.PRES_TYPES, tkey: 'type', yr: p => p.year, title: p => p.title, sub: p => [p.conference, p.presenter].filter(Boolean).join(' · '), chips: p => [chip(p.type, 'a'), chip(p.area), chip(p.date)].join(''), card: o => `<ol class="plist">${R.presItem(o, 0)}</ol>` },
+  current: { arr: () => PL().current, one: 'member', many: 'current members', page: 'people.html', types: ROLES, tkey: 'role', yr: p => p.since || '', title: p => p.name, sub: p => p.topic || '', chips: p => [chip(p.role, 'a'), p.photo ? chip('Photo') : '', chip(p.email)].join(''), card: o => R.people([o]) },
+  apps: { arr: () => S.content.apps, one: 'web app', many: 'web apps', page: 'software.html', types: R.APP_STATUS, tkey: 'status', yr: p => p.status || '', title: p => p.name, sub: p => p.description || '', chips: p => [chip(p.status, 'a'), ...(Array.isArray(p.tags) ? p.tags : []).map(t => chip(t)), p.image ? chip('Screenshot') : ''].join(''), card: o => R.apps([o]) },
+  pi: { arr: () => PL().pi, one: 'PI profile', many: 'PI profile', page: 'people.html', single: 1, yr: () => 'PI', title: p => p.name, sub: p => 'Photo and profile links on the People and Contact pages. The biography text is edited in the Page editor.', chips: p => [p.photo ? chip('Photo', 'a') : '', ...R.LINKS.filter(([k]) => p[k]).map(([, n]) => chip(n))].join(''), card: o => `<div style="display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center"><div class="pi-ph" style="width:150px">${R.regions({ people: { pi: [o] } })['pi-photo']}</div><div><h3>${esc(o.name)}</h3>${R.regions({ people: { pi: [o] } })['pi-links']}</div></div>` },
+  interns: { arr: () => PL().interns, one: 'intern', many: 'interns', page: 'people.html', yr: p => p.year || '', title: p => p.name, sub: p => [p.institution, p.project].filter(Boolean).join(' · '), chips: p => chip(p.period, 'a'), card: o => R.interns([o]) },
+  alumni: { arr: () => PL().alumni, one: 'alumnus', many: 'alumni', page: 'people.html', yr: p => p.years || '', title: p => p.name, sub: p => [p.degree, p.thesis].filter(Boolean).join(' · '), chips: p => p.now ? chip('Now: ' + p.now, 'a') : '', card: o => R.alumni([o]) },
+};
+const PUB_FIELDS = [
+  ['title', 'Title', 'text', 1, 6], ['authors', 'Authors', 'text', 1, 6, 'e.g. V. Choyal, D. Dey, G. Sai Gautam'],
+  ['journal', 'Journal / venue', 'text', 1, 6], ['volume', 'Volume', 'text', 0, 2], ['issue', 'Issue', 'text', 0, 2], ['pages', 'Pages or article no.', 'text', 0, 2],
+  ['year', 'Year', 'number', 1, 2], ['type', 'Type', PUB_TYPES, 1, 2], ['category', 'Research area', PUB_CATS, 1, 2],
+  ['citations', 'Citations', 'number', 0, 2], ['doiUrl', 'DOI link', 'url', 0, 2, 'https://doi.org/…'], ['pdfUrl', 'PDF link', 'url', 0, 2],
+  ['tags', 'Tags (comma separated)', 'text', 0, 6, 'DFT, Batteries, Magnesium'], ['keywords', 'Extra search keywords (not shown)', 'text', 0, 6],
+  ['abstract', 'Abstract (optional)', 'area', 0, 6],
+];
+const PRES_FIELDS = [
+  ['title', 'Title', 'text', 1, 6], ['presenter', 'Presenter', 'text', 1, 3], ['type', 'Type', R.PRES_TYPES, 1, 3],
+  ['conference', 'Conference / event', 'text', 1, 6], ['venue', 'Venue', 'text', 0, 3], ['location', 'City, country', 'text', 0, 3],
+  ['date', 'Date (as shown)', 'text', 1, 2, 'e.g. 12 Mar 2026'], ['year', 'Year', 'number', 1, 2], ['area', 'Research area', 'text', 0, 2, 'e.g. DFT'],
+  ['description', 'Short description', 'area', 0, 6], ['tags', 'Tags (comma separated)', 'text', 0, 6],
+  ['slides', 'Slides link', 'url', 0, 3], ['poster', 'Poster link', 'url', 0, 3], ['certificate', 'Certificate link', 'url', 0, 3], ['video', 'Video link', 'url', 0, 3],
+];
+const APP_FIELDS = [['name', 'App name', 'text', 1, 3], ['status', 'Status', R.APP_STATUS, 1, 3], ['description', 'What it does (one or two sentences)', 'area', 1, 6],
+  ['url', 'App link', 'url', 0, 3, 'https://…'], ['code', 'Source code link', 'url', 0, 3, 'https://github.com/…'], ['paper', 'Related paper (DOI link)', 'url', 0, 3, 'https://doi.org/…'], ['tags', 'Tags (comma separated)', 'text', 0, 3, 'e.g. ML potentials, Batteries'], ['image', 'Screenshot', 'photo', 0, 6]];
+const LINK_FIELDS = [['email', 'Email', 'email', 0, 3, 'name@nitw.ac.in'], ['website', 'Personal website', 'url', 0, 3, 'https://…'], ['scholar', 'Google Scholar profile', 'url', 0, 3, 'https://scholar.google.com/citations?user=…'], ['orcid', 'ORCID iD', 'text', 0, 3, '0000-0002-1825-0097'],
+  ['linkedin', 'LinkedIn', 'url', 0, 3, 'https://www.linkedin.com/in/…'], ['researchgate', 'ResearchGate', 'url', 0, 3, 'https://www.researchgate.net/profile/…'], ['github', 'GitHub', 'url', 0, 3, 'https://github.com/…']];
+const PEOPLE_FIELDS = {
+  pi: [['name', 'Name as shown', 'text', 1, 6], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
+  current: [['name', 'Full name', 'text', 1, 6, 'e.g. Priya Sharma'], ['role', 'Role', ROLES, 1, 3], ['since', 'Joined (year)', 'number', 0, 3],
+    ['topic', 'Research topic', 'text', 0, 6, 'e.g. Mg²⁺ diffusion in amorphous V₂O₅ cathodes'], ['photo', 'Photo', 'photo', 0, 6], ...LINK_FIELDS],
+  interns: [['name', 'Full name', 'text', 1, 6], ['institution', 'Home institution', 'text', 1, 6, 'e.g. IIT Madras'], ['project', 'Project', 'text', 0, 6],
+    ['period', 'Period (as shown)', 'text', 1, 3, 'e.g. May–Jul 2026'], ['year', 'Year', 'number', 1, 3], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
+  alumni: [['name', 'Full name', 'text', 1, 6], ['degree', 'Degree with the group', 'text', 1, 3, 'e.g. PhD, M.Tech, B.Tech'], ['years', 'Years', 'text', 0, 3, 'e.g. 2022–2026'],
+    ['thesis', 'Thesis / project title', 'text', 0, 6], ['now', 'Now at (optional)', 'text', 0, 6, 'e.g. Postdoc, MIT'], ['photo', 'Photo (optional)', 'photo', 0, 6], ...LINK_FIELDS],
+};
+let peopleTab = 'current';
+const PEOPLE_TABS = [['current', 'Current members'], ['interns', 'Interns'], ['alumni', 'Alumni'], ['pi', 'PI profile']];
+const listState = { pi: { q: '', t: 'All' }, apps: { q: '', t: 'All' }, pubs: { q: '', t: 'All' }, pres: { q: '', t: 'All' }, current: { q: '', t: 'All' }, interns: { q: '', t: 'All' }, alumni: { q: '', t: 'All' } };
+function vList(k) {
+  const K = KIND[k], ls = listState[k], ppl = k in PL();
+  $('#view').innerHTML = `<div class="wrap">${ppl ? `<div class="seg ptabs2" role="tablist" aria-label="People lists">${PEOPLE_TABS.map(([t, l]) => `<button role="tab" data-pt="${t}" aria-pressed="${t === k}">${l}${t === 'pi' ? '' : ` <small>${PL()[t].length}</small>`}</button>`).join('')}</div>` : ''}
+    <div class="bar"><input class="in" type="search" id="lq" placeholder="Search ${K.many}…" value="${esc(ls.q)}" aria-label="Search">
+    ${K.types ? `<select class="in" id="lt" aria-label="Filter"><option>All</option>${K.types.map(t => `<option ${ls.t === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
+    ${K.single ? '' : `<button class="btn pri" id="add">${ICON.plus}Add ${K.one}</button>`}</div><div class="rows" id="rows"></div></div>`;
+  $$('[data-pt]').forEach(b => b.onclick = () => { peopleTab = b.dataset.pt; vList(peopleTab); });
+  $('#lq').oninput = e => { ls.q = e.target.value; rows(k); };
+  if ($('#lt')) $('#lt').onchange = e => { ls.t = e.target.value; rows(k); };
+  if ($('#add')) $('#add').onclick = () => editItem(k, -1);
+  rows(k);
+}
+function rows(k) {
+  const K = KIND[k], ls = listState[k], arr = K.arr();
+  const order = arr.map((p, i) => i); if (K.sorted) order.sort((a, b) => arr[b].year - arr[a].year || a - b);
+  const vis = order.filter(i => { const p = arr[i]; return (ls.t === 'All' || !K.tkey || p[K.tkey] === ls.t) && (!ls.q || JSON.stringify(p).toLowerCase().includes(ls.q.toLowerCase())); });
+  const el = $('#rows');
+  if (!arr.length) { el.innerHTML = `<div class="empty"><b>No ${K.many} yet</b>Add the first one and it will appear on the website after you publish. Until then the page shows a tidy “will be listed here” note.</div>`; return; }
+  if (!vis.length) { el.innerHTML = `<div class="empty"><b>Nothing matches</b>Try a different search or filter.</div>`; return; }
+  el.innerHTML = vis.map(i => { const p = arr[i]; return `<div class="row" data-i="${i}"><div class="yr">${esc(K.yr(p))}</div><div><h4>${esc(K.title(p)) || '<i>Untitled</i>'}</h4><p>${esc(K.sub(p))}</p><div class="chips">${K.chips(p)}</div></div>
+    <div class="ra">${k === 'pubs' ? `<button class="ib ${p.featured ? 'on' : ''}" data-act="star" title="${p.featured ? 'Remove from home page' : 'Feature on home page'}" aria-label="Feature on home page" aria-pressed="${!!p.featured}">${p.featured ? ICON.starOn : ICON.star}</button>` : ''}
+    ${k === 'current' ? `<button class="ib" data-act="alum" title="Move to alumni" aria-label="Move to alumni">${ICON.grad}</button>` : ''}
+    ${K.single ? '' : `<button class="ib" data-act="up" title="Move up" aria-label="Move up">${ICON.up}</button><button class="ib" data-act="down" title="Move down" aria-label="Move down">${ICON.down}</button>`}
+    <button class="ib" data-act="edit" title="Edit" aria-label="Edit">${ICON.edit}</button>${K.single ? '' : `<button class="ib del" data-act="del" title="Delete" aria-label="Delete">${ICON.del}</button>`}</div></div>`; }).join('');
+  $$('.row', el).forEach(r => {
+    const i = +r.dataset.i;
+    r.querySelector('h4').onclick = () => editItem(k, i);
+    $$('[data-act]', r).forEach(b => b.onclick = async () => {
+      const a = b.dataset.act, p = arr[i];
+      if (a === 'edit') return editItem(k, i);
+      if (a === 'del') { if (await confirmBox(`Delete this ${K.one}?`, `“${esc(K.title(p))}” will be removed from the website when you publish. You can press Discard changes before publishing to undo.`)) { arr.splice(i, 1); markDirty(); vList(k); } return; }
+      if (a === 'star') { if (!p.featured && arr.filter(x => x.featured).length >= 3) { toast('The home page shows 3 featured publications. Unstar one first.'); return; } p.featured = !p.featured; markDirty(); rows(k); return; }
+      if (a === 'alum') { arr.splice(i, 1); const y = new Date().getFullYear(); PL().alumni.unshift({ id: 'alumni-' + Date.now().toString(36), name: p.name, degree: (p.role || '').replace(/ (Student|Scholar)$/, ''), thesis: p.topic || '', years: !p.since || +p.since === y ? String(y) : `${p.since}–${y}`, now: '' }); markDirty(); peopleTab = 'alumni'; vList('alumni'); editItem('alumni', 0); toast('Moved to alumni. Add where they went next.'); return; }
+      const pos = order.indexOf(i), j = order[pos + (a === 'up' ? -1 : 1)];
+      if (j == null) return;
+      if (K.sorted && arr[j].year !== p.year) { toast('Items are sorted by year; you can reorder within the same year.'); return; }
+      [arr[i], arr[j]] = [arr[j], arr[i]]; markDirty(); rows(k);
+    });
+  });
+}
+
+function editItem(k, i) {
+  const K = KIND[k], arr = K.arr(), isNew = i < 0;
+  const Y = new Date().getFullYear(), p = isNew ? ({ pubs: { year: Y, type: 'Journal Article', category: 'DFT', tags: [] }, pres: { year: Y, type: 'Conference Talk', tags: [] }, apps: { status: 'Live', tags: [] }, current: { role: 'PhD Scholar', since: Y }, interns: { year: Y }, alumni: {} })[k] : structuredClone(arr[i]);
+  const F = k === 'pubs' ? PUB_FIELDS : k === 'pres' ? PRES_FIELDS : k === 'apps' ? APP_FIELDS : PEOPLE_FIELDS[k];
+  const val = (f) => Array.isArray(p[f]) ? p[f].join(', ') : p[f] ?? '';
+  const inp = ([f, l, t, req, span, ph]) => `<div class="field ${span === 3 ? 'f3' : span === 2 ? 'f2' : ''}"><label for="f-${f}">${l}${req ? ' <b>*</b>' : ''}</label>${
+    Array.isArray(t) ? `<select class="in" id="f-${f}" name="${f}" ${req ? 'required' : ''}>${t.map(o => `<option ${val(f) === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+    : t === 'photo' ? `<div class="phf"><span class="phv${f === 'image' ? ' wide' : ''}" id="f-photo-v"></span><button type="button" class="btn" data-ph>${ICON.img}Choose ${f === 'image' ? 'screenshot' : 'photo'}…</button><button type="button" class="btn ghost" data-phx>Remove</button><input type="hidden" name="${f}" data-img value="${esc(val(f))}"></div><p class="hint">${f === 'image' ? 'Cropped to 16:9 and compressed to about 40 KB automatically.' : 'Square-cropped and compressed to about 15 KB automatically.'}</p>`
+    : t === 'area' ? `<textarea class="in" id="f-${f}" name="${f}" rows="3">${esc(val(f))}</textarea>`
+    : `<input class="in" id="f-${f}" name="${f}" type="${t}" ${t === 'number' ? 'inputmode="numeric" min="0"' : ''} ${req ? 'required' : ''} value="${esc(val(f))}" placeholder="${esc(ph || '')}">`}</div>`;
+  const scrim = document.createElement('div'); scrim.className = 'scrim';
+  scrim.innerHTML = `<form class="drawer" novalidate><header><h3>${isNew ? 'Add' : 'Edit'} ${K.one}</h3><button type="button" class="ib" data-x aria-label="Close">${ICON.close}</button></header>
+    <div class="body">${F.map(inp).join('')}
+    ${k === 'pubs' ? `<label class="chk f3"><input type="checkbox" name="featured" ${p.featured ? 'checked' : ''}> Feature on home page</label><label class="chk f3"><input type="checkbox" name="highlighted" ${p.highlighted ? 'checked' : ''}> Highlight on Publications page</label>` : ''}
+    <div class="preview"><p>Live preview: this is exactly how the card will look on the website</p><iframe title="Preview"></iframe></div></div>
+    <footer><span class="err" style="margin-right:auto;align-self:center"></span><button type="button" class="btn" data-x>Cancel</button><button class="btn pri" type="submit">${isNew ? 'Add' : 'Save'} ${K.one}</button></footer></form>`;
+  $('#layer').append(scrim);
+  const form = $('form', scrim), frame = $('iframe', scrim);
+  const read = () => { const o = { ...p }; for (const [f, , t] of F) { let v = form.elements[f].value.trim(); if (t === 'number') v = v === '' ? '' : +v; if (v === '' && !(f in p) && (k in PL() || k === 'apps')) continue; if (f === 'tags' || f === 'keywords') v = v.split(',').map(x => x.trim()).filter(Boolean); o[f] = v; } if (k === 'pubs') { o.featured = form.elements.featured.checked; o.highlighted = form.elements.highlighted.checked; } return o; };
+  const css = (S.files[K.page].match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  const fontFix = c => c.replace(/url\((fonts\/[\w.\-]+)\)/g, (m, f) => S.blobs[f] ? `url(${S.blobs[f]})` : m);
+  const pv = () => { const o = read(); frame.srcdoc = `<!DOCTYPE html><html><head><style>${fontFix(css)}[data-rv]{opacity:1!important;transform:none!important}body{padding:20px;background:#fff}</style></head><body><div style="max-width:${k === 'current' ? 300 : k === 'apps' ? 380 : k === 'pi' ? 520 : 760}px;margin:auto">${K.card({ ...o, photo: o.photo && (S.blobs[o.photo] || o.photo), image: o.image && (S.blobs[o.image] || o.image) })}</div></body></html>`;
+    const v = $('#f-photo-v', scrim), im = form.elements[k === 'apps' ? 'image' : 'photo']; if (v) v.innerHTML = im && im.value && S.blobs[im.value] ? `<img src="${S.blobs[im.value]}" alt="">` : k === 'apps' ? '' : R.USER; };
+  { const ip = p.photo || p.image; if (ip && !S.blobs[ip]) getBlob(ip).then(b => { S.blobs[ip] = URL.createObjectURL(b); pv(); }).catch(() => {}); }
+  if ($('[data-ph]', scrim)) { const im = $('[data-img]', scrim); $('[data-ph]', scrim).onclick = () => photoFile(form.elements.name.value || (k === 'apps' ? 'app' : 'member'), path => { im.value = path; pv(); }, k === 'apps'); $('[data-phx]', scrim).onclick = () => { im.value = ''; pv(); }; }
+  frame.onload = () => { try { frame.style.height = Math.min(460, frame.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch {} };
+  let pt; form.addEventListener('input', () => { $('.err', scrim).textContent = ''; clearTimeout(pt); pt = setTimeout(pv, 150); }); pv();
+  const shut = () => scrim.remove();
+  $$('[data-x]', scrim).forEach(b => b.onclick = shut);
+  scrim.addEventListener('mousedown', e => { if (e.target === scrim) shut(); });
+  form.onsubmit = e => {
+    e.preventDefault();
+    const bad = [...form.elements].find(x => x.required && !x.value.trim()) || [...form.elements].find(x => x.type === 'url' && x.value && !/^https?:\/\//.test(x.value));
+    if (bad) { $('.err', scrim).textContent = bad.type === 'url' ? 'Links must start with https://' : `Please fill in “${bad.labels[0].textContent.replace(' *', '')}”.`; bad.focus(); return; }
+    const o = read();
+    if (k === 'pubs') { if (o.featured && arr.filter((x, j) => x.featured && j !== i).length >= 3) { $('.err', scrim).textContent = 'Only 3 publications can be featured on the home page. Unstar one first.'; return; } if (o.highlighted) arr.forEach(x => x.highlighted = false); }
+    if (isNew) { o.id = (k + '-' + Date.now().toString(36)); K.sorted ? arr.unshift(o) : arr.push(o); } else arr[i] = o;
+    shut(); markDirty(); vList(k); toast(`${isNew ? 'Added' : 'Saved'}. Press Publish when you are ready.`);
+  };
+  setTimeout(() => form.elements[0].focus(), 50);
+}
+
+/* ---------------- page editor ---------------- */
+let frame, frameDoc, sel = null, width = 'desktop';
+const LOCKED = { 'pi-photo': 'People → PI profile', 'pi-links': 'People → PI profile', apps: 'Software', 'pubs-featured': 'Publications', pubs: 'Publications', 'pub-tools': 'Publications', 'pub-highlight': 'Publications', pres: 'Presentations', 'people-current': 'People', 'people-interns': 'People', 'people-alumni': 'People' };
+function vPages() {
+  $('#view').style.padding = '18px 22px';
+  $('#view').innerHTML = `<div class="ped"><div class="ptabs">${PAGES.map(([p, l]) => `<button data-p="${p}" aria-current="${p === S.page}">${l}</button>`).join('')}<span class="sp"></span>
+    <div class="seg" role="group" aria-label="Preview width"><button data-w="desktop" aria-pressed="${width === 'desktop'}">Desktop</button><button data-w="tablet" aria-pressed="${width === 'tablet'}">Tablet</button><button data-w="phone" aria-pressed="${width === 'phone'}">Phone</button></div></div>
+    <div class="stage" id="stage"><iframe id="pf" title="Page preview"></iframe><div class="hl" hidden></div><div class="tb" hidden></div>
+    <div class="tip" id="tip">Click any text to change it. Hover a card to duplicate, move, hide or delete it. Photos and profile links for everyone, including the PI, are edited in the People tab.</div></div></div>`;
+  $$('.ptabs [data-p]').forEach(b => b.onclick = () => { syncFrame(); S.page = b.dataset.p; $$('.ptabs [data-p]').forEach(x => x.setAttribute('aria-current', x === b)); openPage(S.page); });
+  $$('.seg button').forEach(b => b.onclick = () => { width = b.dataset.w; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); sizeFrame(); });
+  frame = $('#pf'); openPage(S.page);
+  setTimeout(() => $('#tip') && ($('#tip').hidden = true), 9000);
+}
+const leaveView = () => { $('#view').style.padding = ''; };
+function sizeFrame() { if (frame) frame.style.width = { desktop: '100%', tablet: '820px', phone: '390px' }[width]; }
+async function openPage(p) {
+  const doc = new DOMParser().parseFromString(generate(p, S.docs[p]), 'text/html');
+  doc.querySelectorAll('script,link[rel=preload]').forEach(s => s.remove());
+  // fonts + images from the repository
+  doc.querySelectorAll('style').forEach(s => s.textContent = s.textContent.replace(/url\((fonts\/[\w.\-]+)\)/g, (m, f) => S.blobs[f] ? `url(${S.blobs[f]})` : m));
+  for (const img of doc.querySelectorAll('img[src]')) {
+    const src = img.getAttribute('src'); if (/^(https?:|data:|blob:)/.test(src)) continue;
+    img.setAttribute('data-path', src);
+    if (!S.blobs[src]) { try { S.blobs[src] = URL.createObjectURL(S.uploads[src] || await getBlob(src)); } catch {} }
+    if (S.blobs[src]) img.setAttribute('src', S.blobs[src]);
+  }
+  const st = doc.createElement('style'); st.id = 'ed-css';
+  st.textContent = `[data-rv]{opacity:1!important;transform:none!important}.faq .ans[hidden]{display:block!important}#mnav{display:none!important}
+    [data-hide]{display:block!important;opacity:.35!important;outline:2px dashed #c47a00;outline-offset:3px}
+    [contenteditable]{outline:2px solid #1f7ae0!important;outline-offset:3px;border-radius:4px;cursor:text}
+    [data-region]{position:relative}[data-region]::after{content:"Managed in the " attr(data-lock) " tab of the dashboard";position:absolute;inset:0;display:grid;place-items:center;background:rgba(245,247,251,.72);color:#1e2a4a;font:600 14px Inter,sans-serif;border:2px dashed #9db4d8;border-radius:4px;opacity:0;transition:.15s}
+    [data-region]:hover::after{opacity:1}header{position:absolute!important}a,button{cursor:default}`;
+  doc.head.append(st);
+  doc.querySelectorAll('[data-region]').forEach(r => r.setAttribute('data-lock', LOCKED[r.dataset.region] || 'dashboard'));
+  sizeFrame();
+  frame.onload = () => wire();
+  frame.srcdoc = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+}
+const TEXT_TAGS = /^(P|H1|H2|H3|H4|H5|H6|SPAN|A|LI|BUTTON|LABEL|PRE|SMALL|STRONG|EM|B|I|ADDRESS|TD|TH|DT|DD|FIGCAPTION|BLOCKQUOTE|OPTION)$/;
+const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+const inRegion = el => el.closest('[data-region]');
+function repeatable(el) {
+  for (let a = el; a && a !== frameDoc.body; a = a.parentElement) {
+    if (/^(SECTION|MAIN|HEADER|FOOTER|BODY|NAV|FORM|svg|path)$/i.test(a.tagName) || a.closest('svg')) continue;
+    const P = a.parentElement; if (!P || inRegion(a)) return null;
+    const same = [...P.children].filter(c => c.tagName === a.tagName && c.className === a.className);
+    if (same.length >= 2 && !a.closest('header')) return a;
+  }
+  return null;
+}
+const photoSlot = el => { const s = el.closest('.avatar'); return s && !inRegion(s) ? s : null; };
+function wire() {
+  frameDoc = frame.contentDocument;
+  const hl = $('.hl'), tb = $('.tb');
+  let hover = null;
+  const place = () => {
+    const t = sel || hover; if (!t || !t.isConnected) { hl.hidden = tb.hidden = true; return; }
+    const r = t.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
+    const x = f.left - s.left + r.left, y = f.top - s.top + r.top;
+    Object.assign(hl.style, { left: x - 4 + 'px', top: y - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px' }); hl.hidden = false;
+    tb.style.left = Math.max(6, Math.min(x - 4, s.width - tb.offsetWidth - 6)) + 'px'; tb.style.top = Math.max(tb.offsetHeight + 4, y - 8) + 'px';
+  };
+  const showBar = t => {
+    const card = repeatable(t), slot = photoSlot(t), a = t.closest('a');
+    if (!card && !slot && !a) { tb.hidden = true; hover = null; hl.hidden = true; return; }
+    hover = card || slot || a;
+    tb.innerHTML = `<span class="lab">${card ? (card.tagName === 'LI' ? 'List item' : 'Card') : slot ? 'Photo' : 'Link'}</span>`
+      + (slot ? `<button data-t="photo">${ICON.img}Photo</button>${slot.querySelector('img') ? `<button data-t="nophoto">${ICON.close}Remove</button>` : ''}` : '')
+      + (a ? `<button data-t="link">${ICON.link}Link</button>` : '')
+      + (card ? `<button data-t="dup">${ICON.copy}Duplicate</button><button data-t="up" title="Move up">${ICON.up}</button><button data-t="down" title="Move down">${ICON.down}</button><button data-t="hide">${ICON.eye}${card.hasAttribute('data-hide') ? 'Show' : 'Hide'}</button><button data-t="del">${ICON.del}</button>` : '');
+    tb.hidden = false; tb._card = card; tb._slot = slot; tb._a = a; place();
+  };
+  frameDoc.addEventListener('mouseover', e => { if (!sel && !tb.matches(':hover')) showBar(e.target); });
+  frameDoc.addEventListener('scroll', place, { passive: true }); frame.contentWindow.addEventListener('resize', place);
+  frameDoc.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('a,button,label')) e.preventDefault();
+    if (inRegion(t)) { toast(`This part is generated from the <b>${LOCKED[inRegion(t).dataset.region]}</b> tab.`); return; }
+    const slot = photoSlot(t); if (slot && !hasText(t)) { pickPhoto(slot); return; }
+    let el = t; while (el && el !== frameDoc.body && !(TEXT_TAGS.test(el.tagName) && hasText(el))) el = el.parentElement;
+    if (!el || el === frameDoc.body || el.closest('svg')) return;
+    if (el.isContentEditable) return;
+    el.contentEditable = 'true'; el.focus();
+    const done = () => { el.removeAttribute('contenteditable'); el.removeEventListener('blur', done); dirtyPage(); };
+    el.addEventListener('blur', done);
+  }, true);
+  frameDoc.addEventListener('keydown', e => { const el = e.target; if (el.isContentEditable && e.key === 'Enter' && !e.shiftKey && el.tagName !== 'PRE') { e.preventDefault(); el.blur(); } if (e.key === 'Escape' && el.isContentEditable) el.blur(); });
+  frameDoc.addEventListener('paste', e => { if (!e.target.isContentEditable) return; e.preventDefault(); frameDoc.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+  frameDoc.addEventListener('input', () => setTimeout(place));
+  tb.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const card = tb._card, act = b.dataset.t;
+    if (act === 'photo') return pickPhoto(tb._slot);
+    if (act === 'nophoto') { tb._slot.innerHTML = R.USER; dirtyPage(); showBar(tb._slot); return; }
+    if (act === 'link') return editLink(tb._a);
+    const sibs = () => [...card.parentElement.children].filter(c => c.tagName === card.tagName && c.className === card.className);
+    if (act === 'dup') { const c = card.cloneNode(true); card.after(c); dirtyPage(); showBar(c); toast('Duplicated. Click the new card’s text to change it.'); }
+    if (act === 'up' || act === 'down') { const s = sibs(), i = s.indexOf(card), o = s[i + (act === 'up' ? -1 : 1)]; if (o) { act === 'up' ? o.before(card) : o.after(card); dirtyPage(); } place(); }
+    if (act === 'hide') { if (card.hasAttribute('data-hide')) { card.removeAttribute('data-hide'); card.removeAttribute('hidden'); } else { card.setAttribute('data-hide', ''); card.setAttribute('hidden', ''); } dirtyPage(); showBar(card); }
+    if (act === 'del') { if (sibs().length <= 1) { toast('This is the last one, so it is kept as a pattern. Use Hide instead.'); return; } if (await confirmBox('Delete this item?', 'It will be removed from the page when you publish.')) { card.remove(); tb.hidden = hl.hidden = true; dirtyPage(); } }
+  };
+  $('#stage').onmouseleave = () => { tb.hidden = hl.hidden = true; };
+}
+function editLink(a) {
+  const m = modal(`<h3>Edit link</h3><div class="field"><label for="lu">Where should it go?</label><input class="in" id="lu" value="${esc(a.getAttribute('href') || '')}" placeholder="https://… or people.html"></div><p class="hint">Use a full address (https://…) for other websites, or a page name like <code>join.html</code>. Use mailto:name@nitw.ac.in for email.</p><div class="btns"><button class="btn" data-x>Cancel</button><button class="btn pri" data-go>Save link</button></div>`);
+  $('[data-go]', m).onclick = () => { const v = $('#lu', m).value.trim(); a.setAttribute('href', v || '#'); if (/^https?:/.test(v) && !/github\.io|^#/.test(v)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); } close(m); dirtyPage(); };
+}
+function photoFile(nameHint, done, wide) {
+  const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+  f.onchange = async () => {
+    const file = f.files[0]; if (!file) return;
+    try {
+      const bmp = await createImageBitmap(file), c = document.createElement('canvas'), g = c.getContext('2d');
+      if (wide) { c.width = 960; c.height = 540; const sw = Math.min(bmp.width, bmp.height * 16 / 9), sh = sw * 9 / 16; g.imageSmoothingQuality = 'high'; g.drawImage(bmp, (bmp.width - sw) / 2, 0, sw, sh, 0, 0, 960, 540); }
+      else { const N = 320; c.width = c.height = N; const s = Math.min(bmp.width, bmp.height); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2.6, s, s, 0, 0, N, N); }
+      const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.8)) || await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+      const name = String(nameHint).toLowerCase().replace(/^dr\.?\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'member';
+      const path = `images/${wide ? 'apps' : 'people'}/${name}-${Date.now().toString(36)}.${ext}`;
+      S.uploads[path] = blob; S.blobs[path] = URL.createObjectURL(blob);
+      done(path); toast(`${wide ? 'Screenshot' : 'Photo'} added (${Math.round(blob.size / 1024)} KB, optimised for the web).`);
+    } catch { toast('That file could not be read as an image. Try a JPG or PNG.'); }
+  };
+  f.click();
+}
+function pickPhoto(slot) {
+  const nm = (slot.parentElement.querySelector('h2,h3') || {}).textContent || 'pi';
+  photoFile(nm, path => { slot.innerHTML = `<img src="${S.blobs[path]}" data-path="${path}" alt="${esc(nm.trim())}" width="224" height="224" decoding="async">`; dirtyPage(); });
+}
+function dirtyPage() { syncFrame(); markDirty(); }
+function syncFrame() {
+  if (!frameDoc || !frameDoc.body || S.view !== 'pages') return;
+  const body = document.implementation.createHTMLDocument('').importNode(frameDoc.body, true); // inert copy: no image requests
+  body.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable'));
+  body.querySelectorAll('[data-lock]').forEach(e => e.removeAttribute('data-lock'));
+  body.querySelectorAll('img[data-path]').forEach(i => { i.setAttribute('src', i.getAttribute('data-path')); i.removeAttribute('data-path'); });
+  // photos give the name for alt text
+  body.querySelectorAll('img[src^="images/people/"]').forEach(i => { if (!i.alt) { const n = [...(i.closest('article,li,.piblock') || i.parentElement.parentElement).querySelectorAll('p,h3')].map(x => x.textContent.trim()).find(t => t && t !== '—'); if (n) i.alt = n; } });
+  const doc = new DOMParser().parseFromString(S.docs[S.page], 'text/html');
+  const scripts = [...doc.body.querySelectorAll('script')];
+  doc.body.innerHTML = body.innerHTML; scripts.forEach(s => doc.body.append(s));
+  const html = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+  if (norm(html) !== norm(S.docs[S.page])) S.docs[S.page] = html;
+}
+
+/* ---------------- boot ---------------- */
+function enterApp() {
+  $('#connect').hidden = true; $('#app').hidden = false; $('#f-repo').textContent = S.repo + ' · ' + S.branch;
+  markDirty(); show('overview');
+}
+$('#nav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) { leaveView(); show(b.dataset.view); } };
+$('#publish').onclick = publish;
+$('#discard').onclick = async () => { if (!(await confirmBox('Discard all unpublished changes?', 'Everything you changed since the last publish will be thrown away.', 'Discard'))) return; S.content = JSON.parse(S.content0); for (const [p] of PAGES) S.docs[p] = S.files[p]; S.uploads = {}; localStorage.removeItem(draftKey()); markDirty(); show(S.view); };
+$('#signout').onclick = () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); location.reload(); };
+window.addEventListener('beforeunload', e => { syncFrame(); if (dirtyN) { markDirty(); } });
+$('#cform').onsubmit = async e => {
+  e.preventDefault();
+  const err = $('#c-err'), go = $('#c-go'); err.textContent = ''; go.disabled = true; go.textContent = 'Connecting…';
+  S.repo = $('#c-repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''); S.branch = $('#c-branch').value.trim() || 'main'; S.token = $('#c-token').value.trim();
+  try {
+    const info = await gh('');
+    if (info.permissions && !info.permissions.push) throw new Error('This token can read the repository but not change it. Give it "Contents: Read and write".');
+    await loadSite(); saveCfg($('#c-remember').checked); enterApp();
+  } catch (x) {
+    err.textContent = x.status === 401 ? 'GitHub did not accept that token. Check it was copied completely and has not expired.' : x.status === 404 ? 'Repository not found, or the token has no access to it.' : x.message;
+  } finally { go.disabled = false; go.textContent = 'Connect'; }
+};
+(async () => {
+  const c = loadCfg();
+  if (c && c.token) {
+    Object.assign(S, c);
+    try { await loadSite(); enterApp(); return; } catch (x) { $('#c-err').textContent = x.status === 401 ? 'Your saved token has expired. Paste a new one.' : 'Could not load the site: ' + x.message; }
+    $('#c-repo').value = c.repo; $('#c-branch').value = c.branch;
+  }
+  $('#connect').hidden = false;
+})();
+}
+</script>
+</body>
+</html>
