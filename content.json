@@ -481,21 +481,19 @@
     "department": "Department of Mechanical Engineering"
    }
   ],
-  "interns": [
+  "interns": [],
+  "alumni": [
    {
-    "year": 2026,
     "name": "Karri Kasi Viswanath Sharma",
-    "institution": "NIT Warangal",
-    "project": "NequIP and MACE machine-learned potentials for the mechanical behaviour of Ni–Fe–Al alloys",
-    "period": "2026",
+    "degree": "B.Tech (Research Intern)",
+    "years": "2026",
+    "thesis": "NequIP and MACE machine-learned potentials for the mechanical behaviour of Ni–Fe–Al alloys",
     "email": "kk23meb0b02@student.nitw.ac.in",
     "linkedin": "https://www.linkedin.com/in/kasiviswanathsharma/",
     "github": "https://github.com/kasiviswnath2005",
-    "id": "interns-mxo8qms9",
-    "department": "Department of Mechanical Engineering"
+    "id": "alumni-mxo99xeh"
    }
   ],
-  "alumni": [],
   "pi": [
    {
     "name": "Dr. Vijay Choyal"
